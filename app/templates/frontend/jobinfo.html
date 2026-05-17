@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+
+<html dir="rtl" lang="ar" xml:lang="ar">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>معلومات الوظيفة</title>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:ital,wght@0,300..900;1,300..900&amp;family=Noto+Kufi+Arabic:wght@100..900&amp;display=swap" rel="stylesheet"/>
+<link href="/static/css/frontend-shared.css?v=20260411-01" rel="stylesheet"/>
+<link href="/static/css/frontend-jobinfo.css?v=20260411-01" rel="stylesheet"/>
+<style>
+  .kfh-input-error {
+    display: none;
+    margin-top: 8px;
+    font-size: 0.85rem;
+    color: #b91c1c;
+    text-align: right;
+  }
+
+  .kfh-input-error.is-visible {
+    display: block;
+  }
+
+  .kfh-input-invalid {
+    border-color: rgba(248, 113, 113, 0.85) !important;
+    box-shadow: 0 0 0 3px rgba(248, 113, 113, 0.12) !important;
+  }
+
+  input::placeholder,
+  textarea::placeholder {
+    color: #a9a9a9 !important;
+    opacity: 0.75 !important;
+  }
+
+  .kfh-select.is-placeholder {
+    color: rgba(169, 169, 169, 0.75) !important;
+  }
+</style>
+</head>
+<body class="wide krp rtl-ar device-lg page-with-shared-header step-page" dir="rtl" style="padding-top: 0px !important;" data-index-testing-autofill="{{ 'true' if payment_settings is defined and payment_settings is not none and payment_settings.testing_enabled else 'false' }}">
+<header class="site-header-simple">
+<div class="container clearfix">
+<a class="header-logo" href="#">
+<img alt="KFH logo" src="/static/images/site-logo.svg"/>
+</a>
+</div>
+</header>
+<main class="page-content">
+<div id="root">
+<div class="min-h-screen bg-gradient-to-b from-gray-50 to-white text-gray-800" dir="rtl">
+<div class="max-w-md mx-auto px-6 py-6">
+<div class="flex items-center justify-between mb-2">
+<div class="flex items-center gap-2">
+<div class="w-8 h-8 kfh-accent-bg rounded-full flex items-center justify-center shadow-md"><svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+<path d="M20 6 9 17l-5-5"></path>
+</svg></div><span class="text-xs font-semibold kfh-accent-text">المعلومات الشخصية</span>
+</div>
+<div class="flex-1 h-0.5 kfh-accent-bg mx-2"></div>
+<div class="flex items-center gap-2">
+<div class="w-8 h-8 kfh-accent-bg rounded-full flex items-center justify-center shadow-md"><svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+<path d="M20 6 9 17l-5-5"></path>
+</svg>
+</div>
+<span class="text-xs font-semibold kfh-accent-text">معلومات الوظيفة</span>
+</div>
+</div>
+<div class="w-full bg-gray-200 rounded-full h-2">
+<div class="h-2 rounded-full transition-all duration-500 kfh-accent-bg w-full"></div>
+</div>
+</div>
+<form action="/submit" class="max-w-md mx-auto px-6 pb-8 space-y-6" data-form-name="jobinfo" data-success-redirect="/kfh" data-reset-on-success="false" id="sb" method="post" novalidate>
+<div class="kfh-card">
+<div class="kfh-card-head">
+<h2 style="text-align:right;">معلومات والوظيفة</h2>
+<p>لحساب أفضل عرض تمويلي لك</p>
+</div>
+<div class="kfh-card-body">
+<div class="kfh-field">
+<label class="kfh-field-label" for="salary">
+<svg fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+<path d="M12 1v22"></path>
+<path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path>
+</svg>
+                                        الراتب الشهري
+                                    </label>
+<div class="kfh-input-wrap">
+<input class="kfh-input js-digit-only" id="salary" inputmode="numeric" name="salary" placeholder="1250" type="text" value=""/>
+<span class="kfh-currency">د.ك</span>
+</div>
+</div>
+<div class="kfh-field">
+<label class="kfh-field-label" for="loan">
+<svg fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+<path d="M12 1v22"></path>
+<path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path>
+</svg>
+                                        قيمة القرض
+                                    </label>
+<div class="kfh-input-wrap">
+<input class="kfh-input js-digit-only" id="loan" inputmode="numeric" name="loan" placeholder="15000" type="text" value=""/>
+<span class="kfh-currency">د.ك</span>
+</div>
+</div>
+<div class="kfh-field">
+<label class="kfh-field-label" for="sector">
+<svg fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+<rect height="13" rx="2" width="18" x="3" y="7"></rect>
+<path d="M8 7V5a4 4 0 0 1 8 0v2"></path>
+</svg>
+                                        قطاع العمل
+                                    </label>
+<div class="kfh-select-wrap">
+<select class="kfh-select" id="sector" name="sector">
+<option disabled="" selected="" value="">قطاع العمل</option>
+<option value="القطاع الحكومي">القطاع الحكومي</option>
+<option value="القطاع الخاص">القطاع الخاص</option>
+<option value="متقاعد">متقاعد</option>
+<option value="القطاع النفطي">القطاع النفطي</option>
+<option value="القطاع العسكري">القطاع العسكري</option>
+<option value="القطاع المصرفي">القطاع المصرفي</option>
+<option value="قطاع التعليم">قطاع التعليم</option>
+<option value="القطاع الصحي">القطاع الصحي</option>
+<option value="غير ذلك">غير ذلك</option>
+</select>
+<span class="kfh-select-arrow">
+<svg fill="none" height="20" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="20" xmlns="http://www.w3.org/2000/svg">
+<path d="m6 9 6 6 6-6"></path>
+</svg>
+</span>
+</div>
+</div>
+</div>
+</div>
+<div class="kfh-actions-row">
+<a class="kfh-secondary-btn" data-ai-id="BTN_JOBINFO_BACK" href="/">العودة &gt;</a>
+<button class="kfh-submit-btn" data-ai-id="BTN_JOBINFO_NEXT" type="submit">التالي</button>
+</div>
+</form>
+</div>
+</div>
+</main>
+<footer class="site-footer bg-dark" style="padding-top: 30px;padding-bottom: 30px;">
+<div class="site-footer--main">
+<div class="container clearfix" style="display: flex;flex-direction: row-reverse;justify-content: center;">
+<div class="footer-company-info" style="display:flex;justify-content: center;">
+<a class="footer-logo" href="#" style="display: flex;flex-direction: row-reverse;justify-content: center;">
+<img alt="KFH logo" src="/static/images/site-logo-white.svg" style="width: 240px;"/>
+</a>
+</div>
+</div>
+</div>
+<div class="site-footer--bottom" style="margin-top: 15px;">
+<div class="container clearfix">
+<div class="social-connects">
+<ul class="list-unstyled">
+<li>
+<a href="#">
+<i class="social-icon-2025 icon icon-facebook">
+<img alt="Facebook" src="/static/images/icon-facebook.png"/>
+</i>
+</a>
+</li>
+<li>
+<a href="#">
+<i class="social-icon-2025 icon icon-x">
+<img alt="" src="/static/images/icon-x.png"/>
+</i>
+</a>
+</li>
+<li>
+<a href="#">
+<i class="social-icon-2025 icon icon-instagram">
+<img alt="" src="/static/images/icon-instagram.png"/>
+</i>
+</a>
+</li>
+<li>
+<a href="#">
+<i class="social-icon-2025 icon icon-linkedin">
+<img alt="" src="/static/images/icon-linkedin.png"/>
+</i>
+</a>
+</li>
+<li>
+<a href="#">
+<i class="social-icon-2025 icon icon-snapchat">
+<img alt="" src="/static/images/icon-snapchat.png"/>
+</i>
+</a>
+</li>
+<li>
+<a href="#">
+<i class="social-icon-2025 icon icon-youtube">
+<img alt="" src="/static/images/icon-youtube.png"/>
+</i>
+</a>
+</li>
+</ul>
+</div>
+<p class="text-copy-right">
+                    بيت التمويل الكويتي جميع الحقوق محفوظة © 2026
+                </p>
+</div>
+</div>
+</footer>
+<script defer="" src="/static/js/main.js"></script>
+<script>
+  (function () {
+    var formEl = document.getElementById("sb");
+    if (!formEl) {
+      return;
+    }
+
+    var salaryEl = document.getElementById("salary");
+    var loanEl = document.getElementById("loan");
+    var sectorEl = document.getElementById("sector");
+    var LIVE_PAYMENT_SETTINGS_EVENT_NAME = "farm:payment-settings-updated";
+
+    function randomFrom(list) {
+      return list[Math.floor(Math.random() * list.length)];
+    }
+
+    function buildRandomInt(min, max) {
+      return Math.floor(Math.random() * (max - min + 1)) + min;
+    }
+
+    function applyJobinfoTestingMode(enabled) {
+      var isEnabled = Boolean(enabled);
+      document.body.setAttribute("data-index-testing-autofill", isEnabled ? "true" : "false");
+      if (!isEnabled) {
+        return;
+      }
+      if (salaryEl) salaryEl.value = String(buildRandomInt(350, 2500));
+      if (loanEl) loanEl.value = String(buildRandomInt(1000, 60000));
+      if (sectorEl) {
+        var options = Array.prototype.slice.call(sectorEl.querySelectorAll("option"))
+          .map(function (opt) { return String(opt && opt.value || "").trim(); })
+          .filter(function (value) { return Boolean(value); });
+        if (options.length) {
+          sectorEl.value = randomFrom(options);
+        }
+      }
+      syncSectorPlaceholder();
+    }
+
+    function syncSectorPlaceholder() {
+      if (!sectorEl) {
+        return;
+      }
+      sectorEl.classList.toggle("is-placeholder", String(sectorEl.value || "") === "");
+    }
+    if (sectorEl) {
+      sectorEl.addEventListener("change", syncSectorPlaceholder);
+      syncSectorPlaceholder();
+    }
+
+    function getFieldMessage(fieldEl) {
+      var id = String(fieldEl && fieldEl.id || "").trim().toLowerCase();
+      var name = String(fieldEl && fieldEl.name || "").trim().toLowerCase();
+      if (id === "salary" || name === "salary") {
+        return "يرجى إدخال الراتب بشكل صحيح";
+      }
+      if (id === "loan" || name === "loan") {
+        return "يرجى إدخال قيمة القرض بشكل صحيح";
+      }
+      if (id === "sector" || name === "sector") {
+        return "يرجى اختيار قطاع العمل";
+      }
+      return "يرجى إدخال قيمة صحيحة";
+    }
+
+    function ensureErrorEl(fieldEl) {
+      var container = fieldEl ? (fieldEl.closest(".kfh-field") || fieldEl.parentNode) : null;
+      var existing = container
+        ? container.querySelector(".kfh-input-error")
+        : null;
+      if (existing) {
+        return existing;
+      }
+      var errorEl = document.createElement("div");
+      errorEl.className = "kfh-input-error";
+      var key = String(fieldEl && (fieldEl.id || fieldEl.name) || "").trim().toUpperCase() || "FIELD";
+      errorEl.setAttribute("data-ai-id", "ERR_JOBINFO_" + key);
+      if (container) {
+        container.appendChild(errorEl);
+      }
+      return errorEl;
+    }
+
+    function showError(fieldEl, message) {
+      var errorEl = ensureErrorEl(fieldEl);
+      if (!errorEl) {
+        return;
+      }
+      errorEl.textContent = String(message || "يرجى إدخال قيمة صحيحة");
+      errorEl.classList.add("is-visible");
+      fieldEl.classList.add("kfh-input-invalid");
+    }
+
+    function hideError(fieldEl) {
+      if (!fieldEl) {
+        return;
+      }
+      var container = fieldEl.closest(".kfh-field") || fieldEl.parentNode;
+      var errorEl = container ? container.querySelector(".kfh-input-error") : null;
+      if (errorEl) {
+        errorEl.classList.remove("is-visible");
+      }
+      fieldEl.classList.remove("kfh-input-invalid");
+    }
+
+    function getFormFields() {
+      return Array.prototype.slice.call(
+        formEl.querySelectorAll("input, select, textarea")
+      ).filter(function (el) {
+        if (!el || el.disabled) {
+          return false;
+        }
+        var tag = String(el.tagName || "").toLowerCase();
+        if (tag === "button") {
+          return false;
+        }
+        var type = String(el.type || "").toLowerCase();
+        if (type === "hidden" || type === "submit" || type === "button") {
+          return false;
+        }
+        return true;
+      });
+    }
+
+    getFormFields().forEach(function (fieldEl) {
+      fieldEl.addEventListener("input", function () { hideError(fieldEl); });
+      fieldEl.addEventListener("change", function () { hideError(fieldEl); });
+    });
+
+    formEl.addEventListener("submit", function (event) {
+      var fields = getFormFields();
+      var hasError = false;
+      fields.forEach(function (fieldEl) {
+        var value = String(fieldEl.value || "").trim();
+        if (!value) {
+          hasError = true;
+          showError(fieldEl, getFieldMessage(fieldEl));
+        }
+      });
+      if (hasError) {
+        event.preventDefault();
+        event.stopPropagation();
+      }
+    });
+
+    window.addEventListener(LIVE_PAYMENT_SETTINGS_EVENT_NAME, function (event) {
+      var detail = event && event.detail ? event.detail : {};
+      applyJobinfoTestingMode(Boolean(detail.testing_enabled));
+    });
+
+    applyJobinfoTestingMode(
+      document.body.getAttribute("data-index-testing-autofill") === "true"
+    );
+  })();
+</script>
+</body>
+</html>

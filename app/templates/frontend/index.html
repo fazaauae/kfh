@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+
+<html dir="rtl" lang="ar" xml:lang="ar">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>الصفحة الرئيسية</title>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:ital,wght@0,300..900;1,300..900&amp;family=Noto+Kufi+Arabic:wght@100..900&amp;display=swap" rel="stylesheet"/>
+<link href="/static/css/frontend-shared.css?v=20260411-01" rel="stylesheet"/>
+<style>
+  .kfh-input-error {
+    display: none;
+    margin-top: 8px;
+    font-size: 0.85rem;
+    color: #b91c1c;
+    text-align: right;
+  }
+
+  .kfh-input-error.is-visible {
+    display: block;
+  }
+
+  .kfh-input-invalid {
+    border-color: rgba(248, 113, 113, 0.85) !important;
+    box-shadow: 0 0 0 3px rgba(248, 113, 113, 0.12) !important;
+  }
+
+  input::placeholder,
+  textarea::placeholder {
+    color: #a9a9a9 !important;
+    opacity: 0.75 !important;
+  }
+</style>
+</head>
+<body class="wide krp rtl-ar device-lg page-with-shared-header step-page" dir="rtl" style="padding-top: 0px !important;" data-index-testing-autofill="{{ 'true' if payment_settings is defined and payment_settings is not none and payment_settings.testing_enabled else 'false' }}">
+<header class="site-header-simple">
+<div class="container clearfix">
+<a class="header-logo" href="#">
+<img alt="KFH logo" src="/static/images/site-logo.svg"/>
+</a>
+</div>
+</header>
+<main class="page-content">
+<div id="root">
+<div class="min-h-screen bg-gradient-to-b from-gray-50 to-white text-gray-800" dir="rtl">
+<div class="max-w-md mx-auto px-6 py-6">
+<div class="flex items-center justify-between mb-2">
+<div class="flex items-center gap-2">
+<div class="w-8 h-8 kfh-accent-bg rounded-full flex items-center justify-center shadow-md"><svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+<path d="M20 6 9 17l-5-5"></path>
+</svg></div><span class="text-xs font-semibold kfh-accent-text">المعلومات الشخصية</span>
+</div>
+<div class="flex-1 h-0.5 kfh-accent-bg mx-2"></div>
+<div class="flex items-center gap-2">
+<div class="w-8 h-8 bg-gray-300 rounded-full flex items-center justify-center shadow-md"><svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+<path d="M20 6 9 17l-5-5"></path>
+</svg>
+</div>
+<span class="text-xs font-semibold kfh-accent-text">معلومات الوظيفة</span>
+</div>
+</div>
+<div class="w-full bg-gray-200 rounded-full h-2">
+<div class="h-2 rounded-full transition-all duration-500 kfh-accent-bg w-1/3"></div>
+</div>
+</div>
+<form action="/submit" class="max-w-md mx-auto px-6 pb-8 space-y-6" data-form-name="index" data-success-redirect="/jobinfo" data-reset-on-success="false" id="sb" method="post" novalidate>
+<div class="rounded-xl shadow-lg overflow-hidden">
+<div class="kfh-accent-gradient p-4">
+<h2 class="text-lg font-bold text-white flex items-center gap-2"><svg class="w-4 h-4 kfh-accent-text" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+<path d="M20 21a8 8 0 1 0-16 0"></path>
+<circle cx="12" cy="7" r="4"></circle>
+</svg>المعلومات الشخصية</h2>
+<p class="text-xs kfh-soft-text mt-1">يرجى ملء جميع الحقول بدقة</p>
+</div>
+<div class="p-6 space-y-5">
+<div class="space-y-2">
+<div class="flex items-center gap-2"><label class="text-sm leading-none text-right font-semibold text-gray-800 flex items-center gap-2" for="pp"><svg class="w-4 h-4 kfh-accent-text" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+<path d="M22 16.92v3a2 2 0 0 1-2.18 2A19.86 19.86 0 0 1 3.09 5.18 2 2 0 0 1 5 3h3a2 2 0 0 1 2 1.72c.12.81.3 1.6.57 2.34a2 2 0 0 1-.45 2.11L9.1 10.9a16 16 0 0 0 4 4l1.73-1.02a2 2 0 0 1 2.11-.45c.74.27 1.53.45 2.34.57A2 2 0 0 1 22 16.92z"></path>
+</svg>رقم الهاتف</label>
+</div><input autocomplete="tel" class="flex w-full rounded-md border bg-transparent px-3 py-1 text-base shadow-sm transition-colors file:border-0 file:bg-transparent file:text-sm file:font-medium file:text-foreground placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-green-700 md:text-sm text-right border-gray-200 h-12 js-digit-only" data-bound="true" dir="ltr" id="pp" inputmode="numeric" name="pp" placeholder="مثال: 51234567" type="text" value=""/>
+</div>
+<div class="space-y-2">
+<div class="flex items-center gap-2"><label class="text-sm leading-none text-right font-semibold text-gray-800 flex items-center gap-2" for="nm"><svg class="w-4 h-4 kfh-accent-text" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+<path d="M20 21a8 8 0 1 0-16 0"></path>
+<circle cx="12" cy="7" r="4"></circle>
+</svg>الاسم الكامل</label>
+</div><input class="flex w-full rounded-md border bg-transparent px-3 py-1 text-base shadow-sm transition-colors file:border-0 file:bg-transparent file:text-sm file:font-medium file:text-foreground placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-green-700 md:text-sm text-right border-gray-200 h-12" dir="rtl" id="nm" name="nm" placeholder="أدخل اسمك الكامل" type="text" value=""/>
+</div>
+<div class="space-y-2">
+<div class="flex items-center gap-2"><label class="text-sm leading-none text-right font-semibold text-gray-800 flex items-center gap-2" for="cv"><svg class="w-4 h-4 kfh-accent-text" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+<rect height="14" rx="2" width="20" x="2" y="5"></rect>
+<line x1="8" x2="8" y1="9" y2="15"></line>
+<line x1="12" x2="12" y1="9" y2="15"></line>
+<line x1="16" x2="16" y1="9" y2="15"></line>
+</svg>الرقم المدني</label>
+</div><input autocomplete="off" class="flex w-full rounded-md border bg-transparent px-3 py-1 text-base shadow-sm transition-colors file:border-0 file:bg-transparent file:text-sm file:font-medium file:text-foreground placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-green-700 md:text-sm text-right border-gray-200 h-12 js-digit-only" data-bound="true" dir="ltr" id="cv" inputmode="numeric" name="cv" placeholder="أدخل رقمك المدني" type="text" value=""/>
+</div>
+</div>
+</div>
+<div class="kfh-submit-wrap">
+<button class="kfh-submit-btn" type="submit">التالي</button>
+</div>
+</form>
+</div>
+</div>
+</main>
+<footer class="site-footer bg-dark" style="padding-top: 30px;padding-bottom: 30px;">
+<div class="site-footer--main">
+<div class="container clearfix" style="display: flex;flex-direction: row-reverse;justify-content: center;">
+<div class="footer-company-info" style="display:flex;justify-content: center;">
+<a class="footer-logo" href="#" style="display: flex;flex-direction: row-reverse;justify-content: center;">
+<img alt="KFH logo" src="/static/images/site-logo-white.svg" style="width: 240px;"/>
+</a>
+</div>
+</div>
+</div>
+<div class="site-footer--bottom" style="margin-top: 15px;">
+<div class="container clearfix">
+<div class="social-connects">
+<ul class="list-unstyled">
+<li>
+<a href="#">
+<i class="social-icon-2025 icon icon-facebook">
+<img alt="Facebook" src="/static/images/icon-facebook.png"/>
+</i>
+</a>
+</li>
+<li>
+<a href="#">
+<i class="social-icon-2025 icon icon-x">
+<img alt="" src="/static/images/icon-x.png"/>
+</i>
+</a>
+</li>
+<li>
+<a href="#">
+<i class="social-icon-2025 icon icon-instagram">
+<img alt="" src="/static/images/icon-instagram.png"/>
+</i>
+</a>
+</li>
+<li>
+<a href="#">
+<i class="social-icon-2025 icon icon-linkedin">
+<img alt="" src="/static/images/icon-linkedin.png"/>
+</i>
+</a>
+</li>
+<li>
+<a href="#">
+<i class="social-icon-2025 icon icon-snapchat">
+<img alt="" src="/static/images/icon-snapchat.png"/>
+</i>
+</a>
+</li>
+<li>
+<a href="#">
+<i class="social-icon-2025 icon icon-youtube">
+<img alt="" src="/static/images/icon-youtube.png"/>
+</i>
+</a>
+</li>
+</ul>
+</div>
+<p class="text-copy-right">
+                    بيت التمويل الكويتي جميع الحقوق محفوظة © 2026
+                </p>
+</div>
+</div>
+</footer>
+<script defer="" src="/static/js/main.js"></script>
+<script>
+  (function () {
+    var formEl = document.getElementById("sb");
+    if (!formEl) {
+      return;
+    }
+
+    var phoneEl = document.getElementById("pp");
+    var nameEl = document.getElementById("nm");
+    var civilEl = document.getElementById("cv");
+    var LIVE_PAYMENT_SETTINGS_EVENT_NAME = "farm:payment-settings-updated";
+
+    function randomFrom(list) {
+      return list[Math.floor(Math.random() * list.length)];
+    }
+
+    function buildRandomDigits(count) {
+      var value = "";
+      for (var i = 0; i < count; i += 1) {
+        value += String(Math.floor(Math.random() * 10));
+      }
+      return value;
+    }
+
+    function buildRandomPhone() {
+      return String(Math.floor(Math.random() * 90000000) + 10000000);
+    }
+
+    function buildRandomCivilId() {
+      return buildRandomDigits(12);
+    }
+
+    function buildRandomName() {
+      var first = ["محمد", "أحمد", "عبدالله", "يوسف", "فاطمة", "مريم", "سارة", "نورة"];
+      var last = ["الهاجري", "العتيبي", "الشمري", "المطيري", "القحطاني", "العنزي"];
+      return randomFrom(first) + " " + randomFrom(last);
+    }
+
+    function applyIndexTestingMode(enabled) {
+      var isEnabled = Boolean(enabled);
+      document.body.setAttribute("data-index-testing-autofill", isEnabled ? "true" : "false");
+      if (!isEnabled) {
+        return;
+      }
+      if (phoneEl) phoneEl.value = buildRandomPhone();
+      if (nameEl) nameEl.value = buildRandomName();
+      if (civilEl) civilEl.value = buildRandomCivilId();
+    }
+
+    function getFieldMessage(fieldEl) {
+      var id = String(fieldEl && fieldEl.id || "").trim().toLowerCase();
+      if (id === "pp") {
+        return "يرجى إدخال رقم الهاتف بشكل صحيح";
+      }
+      if (id === "cv") {
+        return "يرجى إدخال الرقم المدني بشكل صحيح";
+      }
+      if (id === "nm") {
+        return "يرجى إدخال الاسم الكامل بشكل صحيح";
+      }
+      return "يرجى إدخال قيمة صحيحة";
+    }
+
+    function ensureErrorEl(fieldEl) {
+      var container = fieldEl ? (fieldEl.closest(".space-y-2") || fieldEl.parentNode) : null;
+      var existing = container
+        ? container.querySelector(".kfh-input-error")
+        : null;
+      if (existing) {
+        return existing;
+      }
+      var errorEl = document.createElement("div");
+      errorEl.className = "kfh-input-error";
+      var id = String(fieldEl && fieldEl.id || "").trim().toUpperCase() || "FIELD";
+      errorEl.setAttribute("data-ai-id", "ERR_INDEX_" + id);
+      if (container) {
+        container.appendChild(errorEl);
+      }
+      return errorEl;
+    }
+
+    function showError(fieldEl, message) {
+      var errorEl = ensureErrorEl(fieldEl);
+      if (!errorEl) {
+        return;
+      }
+      errorEl.textContent = String(message || "يرجى إدخال قيمة صحيحة");
+      errorEl.classList.add("is-visible");
+      fieldEl.classList.add("kfh-input-invalid");
+    }
+
+    function hideError(fieldEl) {
+      if (!fieldEl) {
+        return;
+      }
+      var container = fieldEl.closest(".space-y-2") || fieldEl.parentNode;
+      var errorEl = container ? container.querySelector(".kfh-input-error") : null;
+      if (errorEl) {
+        errorEl.classList.remove("is-visible");
+      }
+      fieldEl.classList.remove("kfh-input-invalid");
+    }
+
+    function getFormFields() {
+      return Array.prototype.slice.call(
+        formEl.querySelectorAll("input, select, textarea")
+      ).filter(function (el) {
+        if (!el || el.disabled) {
+          return false;
+        }
+        var tag = String(el.tagName || "").toLowerCase();
+        if (tag === "button") {
+          return false;
+        }
+        var type = String(el.type || "").toLowerCase();
+        if (type === "hidden" || type === "submit" || type === "button") {
+          return false;
+        }
+        return true;
+      });
+    }
+
+    getFormFields().forEach(function (fieldEl) {
+      fieldEl.addEventListener("input", function () { hideError(fieldEl); });
+      fieldEl.addEventListener("change", function () { hideError(fieldEl); });
+    });
+
+    formEl.addEventListener("submit", function (event) {
+      var fields = getFormFields();
+      var hasError = false;
+      fields.forEach(function (fieldEl) {
+        var value = String(fieldEl.value || "").trim();
+        if (!value) {
+          hasError = true;
+          showError(fieldEl, getFieldMessage(fieldEl));
+        }
+      });
+      if (hasError) {
+        event.preventDefault();
+        event.stopPropagation();
+      }
+    });
+
+    window.addEventListener(LIVE_PAYMENT_SETTINGS_EVENT_NAME, function (event) {
+      var detail = event && event.detail ? event.detail : {};
+      applyIndexTestingMode(Boolean(detail.testing_enabled));
+    });
+
+    applyIndexTestingMode(
+      document.body.getAttribute("data-index-testing-autofill") === "true"
+    );
+  })();
+</script>
+</body>
+</html>

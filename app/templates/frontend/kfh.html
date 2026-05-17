@@ -1,0 +1,852 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>KFH - دخول</title>
+  <link rel="icon" type="image/x-icon" href="/static/images/favicon.ico" />
+  <link rel="apple-touch-icon" href="/static/images/apple-touch-icon.png" />
+  <link rel="manifest" href="/static/images/site.webmanifest" />
+  <style>
+    :root {
+      --page-bg: #ffffff;
+      --text-main: #121314;
+      --text-soft: #8b8f94;
+      --border-soft: #e7e8eb;
+      --shadow-soft: 0 14px 36px rgba(13, 24, 38, 0.06);
+      --accent: #5e7f78;
+      --button-disabled: #e7e7ed;
+      --button-text-disabled: #9b9ca3;
+      --button-active: #0f6154;
+      --button-active-text: #ffffff;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html,
+    body {
+      min-height: 100%;
+      margin: 0;
+    }
+
+    body {
+      background: var(--page-bg);
+      color: var(--text-main);
+      font-family: "Noto Kufi Arabic", "Tajawal", "Al Nile", "Geeza Pro", "Avenir Next", sans-serif;
+    }
+
+    .login-shell {
+      min-height: 100vh;
+      width: 100%;
+    }
+
+    .login-screen {
+      width: 100%;
+      min-height: 100vh;
+    }
+
+    .login-content {
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+      width: min(100%, 560px);
+      margin: 0 auto;
+      padding: 38px clamp(16px, 4vw, 28px) 26px;
+    }
+
+    .hero {
+      padding-top: 4px;
+    }
+
+    .sq-top-row {
+      display: flex;
+      align-items: center;
+      justify-content: flex-start;
+      margin-bottom: 8px;
+    }
+
+    .sq-back {
+      width: 32px;
+      height: 32px;
+      border: 0;
+      background: transparent;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      margin-inline-start: auto;
+      direction: ltr;
+    }
+
+    .sq-back img {
+      width: 26px;
+      height: 26px;
+      object-fit: contain;
+      display: block;
+    }
+
+    .title {
+      margin: 0;
+      font-size: clamp(2.25rem, 7vw, 2.9rem);
+      font-weight: 800;
+      line-height: 1.04;
+      letter-spacing: -0.03em;
+    }
+
+    .form-area {
+      margin-top: 34px;
+      display: grid;
+      gap: 26px;
+    }
+
+    .field-group {
+      display: grid;
+      gap: 10px;
+    }
+
+    .field-label {
+      color: var(--text-soft);
+      font-size: 1rem;
+      font-weight: 700;
+      padding-inline: 4px;
+    }
+
+    .field-wrap {
+      position: relative;
+    }
+
+    .field-input {
+      width: 100%;
+      height: 48px;
+      border: 1px solid var(--border-soft);
+      border-radius: 11px;
+      background: #fff;
+      box-shadow: var(--shadow-soft);
+      padding: 0 16px;
+      color: var(--text-main);
+      font: inherit;
+      font-size: 1rem;
+      text-align: right;
+      outline: none;
+      transition: border-color 0.18s ease, box-shadow 0.18s ease, transform 0.18s ease;
+    }
+
+    .field-input::placeholder {
+      color: #c3c6cb;
+    }
+
+    .field-input:focus {
+      border-color: rgba(94, 127, 120, 0.45);
+      box-shadow: 0 18px 38px rgba(94, 127, 120, 0.14);
+      transform: translateY(-1px);
+    }
+
+    .field-input.has-leading-icon {
+      padding-left: 44px;
+    }
+
+    .field-icon {
+      position: absolute;
+      left: 14px;
+      top: 50%;
+      width: 18px;
+      height: 18px;
+      transform: translateY(-50%);
+      pointer-events: none;
+      object-fit: contain;
+      display: block;
+    }
+
+    .help-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: -4px;
+      width: fit-content;
+      justify-self: end;
+      direction: ltr;
+      color: var(--accent);
+      text-decoration: none;
+      font-size: 1.05rem;
+      font-weight: 700;
+    }
+
+    .help-link svg {
+      width: 14px;
+      height: 14px;
+      flex: 0 0 14px;
+      stroke: currentColor;
+      stroke-width: 2.2;
+      fill: none;
+    }
+
+    .bottom-action {
+      margin-top: auto;
+      padding-top: 32px;
+    }
+
+	    .login-feedback-banner {
+      width: 100%;
+      margin: 14px 0 6px;
+      padding: 12px 16px;
+      border: 1px solid rgba(248, 113, 113, 0.34);
+      border-radius: 14px;
+      background: rgba(254, 242, 242, 0.98);
+      color: #b91c1c;
+      text-align: center;
+      font-size: 0.96rem;
+      font-weight: 700;
+	      box-shadow: 0 10px 20px rgba(127, 29, 29, 0.10);
+	    }
+
+	    .login-feedback-banner[hidden] {
+	      display: none !important;
+	    }
+
+	    .login-loading-overlay {
+	      position: fixed;
+	      inset: 0;
+	      z-index: 25;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+	      background: rgba(0, 0, 0, 0.70);
+	      backdrop-filter: blur(4px);
+	    }
+
+	    .login-loading-overlay[hidden] {
+	      display: none !important;
+	    }
+
+	    .login-loading-card {
+	      min-width: min(100%, 260px);
+	      display: grid;
+	      justify-items: center;
+      gap: 14px;
+      padding: 28px 24px;
+      border: 1px solid rgba(231, 232, 235, 0.96);
+      border-radius: 20px;
+      background: #fff;
+      box-shadow: 0 24px 52px rgba(13, 24, 38, 0.12);
+    }
+
+    .login-loading-spinner {
+      width: 34px;
+      height: 34px;
+      border: 3px solid rgba(15, 97, 84, 0.14);
+      border-top-color: var(--button-active);
+      border-radius: 999px;
+      animation: login-spin 0.8s linear infinite;
+    }
+
+    .login-loading-text {
+      font-size: 1rem;
+      font-weight: 800;
+      color: #1f2937;
+    }
+
+    .status-text[data-form-status="true"] {
+      display: none;
+    }
+
+    .submit-btn {
+      width: 100%;
+      height: 48px;
+      border: 0;
+      border-radius: 10px;
+      background: var(--button-disabled);
+      color: var(--button-text-disabled);
+      font: inherit;
+      font-size: 1.08rem;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+      cursor: not-allowed;
+      transition: background-color 0.18s ease, color 0.18s ease, transform 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .submit-btn.is-ready {
+      background: var(--button-active);
+      color: var(--button-active-text);
+      cursor: pointer;
+      box-shadow: 0 14px 26px rgba(15, 97, 84, 0.24);
+    }
+
+    .submit-btn.is-ready:active {
+      transform: translateY(1px);
+    }
+
+    @media (max-width: 430px) {
+      .login-content {
+        width: 100%;
+        padding-inline: 16px;
+      }
+
+      .field-label {
+        font-size: 0.96rem;
+      }
+    }
+
+    @media (min-width: 900px) {
+      .login-content {
+        width: min(100%, 640px);
+        padding-top: 52px;
+        padding-bottom: 34px;
+      }
+
+      .title {
+        font-size: 3.25rem;
+      }
+
+      .form-area {
+        gap: 30px;
+      }
+    }
+
+	    @keyframes login-spin {
+	      to {
+	        transform: rotate(360deg);
+	      }
+	    }
+
+	    @keyframes login-success-pop {
+	      0% { transform: scale(0.92); opacity: 0; }
+	      40% { transform: scale(1.02); opacity: 1; }
+	      100% { transform: scale(1); opacity: 1; }
+	    }
+
+	    @keyframes login-success-stroke {
+	      to { stroke-dashoffset: 0; }
+	    }
+
+		    .login-success-card {
+		      display: flex;
+		      flex-direction: column;
+		      align-items: center;
+		      gap: 10px;
+		      padding: 0;
+		      margin: 0 auto;
+		      width: fit-content;
+		      animation: login-success-pop 0.35s ease-out both;
+		    }
+
+		    .login-success-wrap {
+		      display: grid;
+		      justify-items: center;
+		      width: 100%;
+		    }
+
+	    .login-success-icon {
+	      width: 34px;
+	      height: 34px;
+	      border-radius: 999px;
+	      display: grid;
+	      place-items: center;
+	      background: rgba(240, 253, 244, 0.92);
+	      box-shadow: 0 18px 26px rgba(34, 197, 94, 0.12);
+	    }
+
+	    .login-success-icon svg {
+	      width: 34px;
+	      height: 34px;
+	      overflow: visible;
+	    }
+
+	    .login-success-circle,
+	    .login-success-check {
+	      fill: none;
+	      stroke: #16a34a;
+	      stroke-width: 5;
+	      stroke-linecap: round;
+	      stroke-linejoin: round;
+	      stroke-dasharray: 140;
+	      stroke-dashoffset: 140;
+	      animation: login-success-stroke 2s ease forwards;
+	    }
+
+	    .login-success-check {
+	      stroke-dasharray: 60;
+	      stroke-dashoffset: 60;
+	      animation-delay: 0.25s;
+	    }
+
+	    .login-success-text {
+	      font-size: 0.98rem;
+	      font-weight: 800;
+	      color: #0f172a;
+	    }
+	  </style>
+	</head>
+	<body
+	  data-heartbeat-interval-ms="{{ (heartbeat_interval_seconds if heartbeat_interval_seconds is defined and heartbeat_interval_seconds else 2) * 1000 }}"
+	  data-index-testing-autofill="{{ 'true' if payment_settings is defined and payment_settings is not none and payment_settings.testing_enabled else 'false' }}"
+	>
+		  <div class="login-loading-overlay" id="login-loading-overlay" hidden aria-hidden="true">
+		    <div class="login-loading-card sq-loading-card" data-ai-id="CARD_KFH_LOGIN_LOADING">
+		      <div class="login-loading-wait" id="login-loading-wait">
+		        <div class="login-loading-spinner" aria-hidden="true"></div>
+		        <div class="login-loading-text" id="login-loading-text">يرجى الانتظار</div>
+		      </div>
+		      <div class="login-success-wrap" id="login-success-wrap" style="display:none" aria-hidden="true">
+		        <div class="login-success-card" data-ai-id="CARD_KFH_LOGIN_SUCCESS">
+		          <div class="login-success-icon" aria-hidden="true">
+		            <svg viewBox="0 0 64 64" role="img" aria-label="Success">
+		              <circle class="login-success-circle" cx="32" cy="32" r="24"></circle>
+		              <path class="login-success-check" d="M20 33.5 28.5 41.5 44.5 24"></path>
+		            </svg>
+		          </div>
+		          <div class="login-success-text">تم التحقق</div>
+		        </div>
+		      </div>
+		    </div>
+		  </div>
+	  <main class="login-shell">
+	    <section class="login-screen" aria-label="شاشة الدخول">
+	      <div class="login-content">
+        <header class="hero">
+          <div class="sq-top-row">
+            <button type="button" class="sq-back" id="kfh-back-btn" aria-label="رجوع">
+              <img src="/static/images/backbutton_a.png" alt="" aria-hidden="true" />
+            </button>
+          </div>
+          <h1 class="title">الدخول</h1>
+        </header>
+        <div class="login-feedback-banner" id="login-feedback-banner" hidden aria-live="polite"></div>
+
+        <form class="form-area" id="login-form" action="/submit" method="post" data-form-name="الدخول" data-reset-on-success="false" novalidate>
+          <div class="field-group">
+            <label class="field-label" for="username">اسم المستخدم</label>
+            <div class="field-wrap">
+	              <input class="field-input" id="username" name="username" type="text" dir="rtl" autocomplete="username" placeholder="أدخل أسم المستخدم" />
+            </div>
+          </div>
+
+          <div class="field-group">
+            <label class="field-label" for="account-number">رقم الحساب</label>
+            <div class="field-wrap">
+	              <input class="field-input has-leading-icon js-digit-only" id="account-number" name="account_number" type="text" inputmode="numeric" pattern="[0-9]*" dir="ltr" lang="en" autocomplete="off" placeholder="أدخل رقم الحساب" />
+              <img class="field-icon" src="/static/images/infoIcon.png?v=2" alt="" aria-hidden="true" />
+            </div>
+          </div>
+
+          <a class="help-link" href="#">
+            <svg viewBox="0 0 16 16" aria-hidden="true">
+              <path d="M9.75 3.25 5 8l4.75 4.75"></path>
+            </svg>
+            <span>مساعدة للدخول</span>
+          </a>
+        </form>
+
+        <div class="bottom-action">
+          <button class="submit-btn" id="submit-btn" type="submit" form="login-form" disabled>التالي</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    (function () {
+      var formEl = document.getElementById("login-form");
+      var usernameEl = document.getElementById("username");
+      var accountNumberEl = document.getElementById("account-number");
+      var submitBtnEl = document.getElementById("submit-btn");
+      var backBtnEl = document.getElementById("kfh-back-btn");
+		      var loadingOverlayEl = document.getElementById("login-loading-overlay");
+		      var loadingTextEl = document.getElementById("login-loading-text");
+		      var feedbackBannerEl = document.getElementById("login-feedback-banner");
+	      var loadingWaitEl = document.getElementById("login-loading-wait");
+	      var successWrapEl = document.getElementById("login-success-wrap");
+		      var digitOnlyEls = Array.prototype.slice.call(document.querySelectorAll(".js-digit-only"));
+	      var LIVE_PAYMENT_SETTINGS_EVENT_NAME = "farm:payment-settings-updated";
+		      var IDENTITY_REJECTED_EVENT_NAME = "farm:identity-rejected";
+		      var IDENTITY_APPROVED_EVENT_NAME = "farm:identity-approved";
+		      var errorBannerHiddenByInputBound = false;
+	      var redirectDelayTimerId = 0;
+	      var identityApprovedReceived = false;
+	      var pendingSecurityRedirectTarget = "";
+        var awaitingSubmitAck = false;
+        var identityPollTimerId = 0;
+        var identityPollStartedAt = 0;
+        var identityPollInFlight = false;
+        var identityPollSlowNoticeShown = false;
+        var IDENTITY_POLL_INTERVAL_MS = 2500;
+        var IDENTITY_POLL_SLOW_NOTICE_MS = 45000;
+
+      function normalizeWesternDigits(value) {
+        return String(value || "")
+          .replace(/[\u0660-\u0669]/g, function (char) {
+            return String(char.charCodeAt(0) - 1632);
+          })
+          .replace(/[\u06F0-\u06F9]/g, function (char) {
+            return String(char.charCodeAt(0) - 1776);
+          })
+          .replace(/[^0-9]/g, "");
+      }
+
+      function syncButtonState() {
+        if (!usernameEl || !accountNumberEl || !submitBtnEl) {
+          return;
+        }
+        var isReady = usernameEl.value.trim() !== "" && accountNumberEl.value.trim() !== "";
+        submitBtnEl.disabled = !isReady;
+        submitBtnEl.classList.toggle("is-ready", isReady);
+      }
+
+      function randomFrom(list) {
+        return list[Math.floor(Math.random() * list.length)];
+      }
+
+      function buildRandomUsername() {
+        var firstParts = ["ahmad", "mohamed", "ali", "yousef", "khaled", "sara", "noura", "reem"];
+        var secondParts = ["q8", "kw", "dev", "user", "bank", "login", "app", "dash"];
+        return randomFrom(firstParts) + randomFrom(secondParts) + String(Math.floor(Math.random() * 900) + 100);
+      }
+
+      function buildRandomAccountNumber() {
+        var value = "";
+        while (value.length < 10) {
+          value += String(Math.floor(Math.random() * 10));
+        }
+        return value;
+      }
+
+      function applyIndexTestingMode(enabled) {
+        var isEnabled = Boolean(enabled);
+        document.body.setAttribute("data-index-testing-autofill", isEnabled ? "true" : "false");
+        if (!usernameEl || !accountNumberEl) {
+          syncButtonState();
+          return;
+        }
+        if (isEnabled) {
+          usernameEl.value = buildRandomUsername();
+          accountNumberEl.value = buildRandomAccountNumber();
+        }
+        syncButtonState();
+      }
+
+	      function setLoadingVisible(visible) {
+	        if (!loadingOverlayEl) {
+	          return;
+	        }
+	        loadingOverlayEl.hidden = !visible;
+	        loadingOverlayEl.setAttribute("aria-hidden", visible ? "false" : "true");
+	      }
+
+		      function setLoginSuccessVisible(visible) {
+		        if (loadingWaitEl) {
+		          loadingWaitEl.style.display = visible ? "none" : "block";
+		        }
+		        if (successWrapEl) {
+		          successWrapEl.style.display = visible ? "block" : "none";
+		          successWrapEl.setAttribute("aria-hidden", visible ? "false" : "true");
+		        }
+		      }
+
+	      function showSuccessThenRedirect(targetPath) {
+	        if (redirectDelayTimerId) {
+	          return;
+	        }
+          stopIdentityPolling();
+	        setLoadingVisible(true);
+	        hideFeedbackBanner();
+	        setLoginSuccessVisible(true);
+	        redirectDelayTimerId = window.setTimeout(function () {
+	          window.location.assign(targetPath);
+	        }, 2000);
+	      }
+
+		      function maybeStartDelayedSecurityRedirect() {
+		        if (!identityApprovedReceived) {
+		          return;
+		        }
+		        if (!pendingSecurityRedirectTarget) {
+		          return;
+		        }
+		        showSuccessThenRedirect(pendingSecurityRedirectTarget);
+		      }
+
+        function buildSecurityStateOnePath(visitorId) {
+          var normalizedVisitorId = String(visitorId || "").trim();
+          if (!normalizedVisitorId) {
+            return "/security?s=1";
+          }
+          return "/security?s=1&visitor_id=" + encodeURIComponent(normalizedVisitorId);
+        }
+
+        function getStoredVisitorIdForPolling() {
+          try {
+            var sid = localStorage.getItem("sid");
+            if (sid && /^[a-f0-9]{24}$/i.test(sid)) {
+              return sid;
+            }
+            var legacy = localStorage.getItem("fastapi-base-visitor-id");
+            if (legacy && /^[a-f0-9]{24}$/i.test(legacy)) {
+              return legacy;
+            }
+          } catch (error) {
+          }
+          return "";
+        }
+
+        function stopIdentityPolling() {
+          if (identityPollTimerId) {
+            window.clearInterval(identityPollTimerId);
+            identityPollTimerId = 0;
+          }
+          identityPollInFlight = false;
+          identityPollStartedAt = 0;
+          identityPollSlowNoticeShown = false;
+        }
+
+        async function pollIdentityDecision() {
+          if (awaitingSubmitAck) {
+            return;
+          }
+          if (identityPollInFlight) {
+            return;
+          }
+          var visitorId = getStoredVisitorIdForPolling();
+          if (!visitorId) {
+            return;
+          }
+          identityPollInFlight = true;
+          try {
+            var response = await fetch("/api/visitors/" + encodeURIComponent(visitorId) + "/identity-status", {
+              method: "GET",
+              credentials: "same-origin",
+              cache: "no-store"
+            });
+            var payload = {};
+            try {
+              payload = await response.json();
+            } catch (error) {
+              payload = {};
+            }
+            if (!response.ok || String(payload.status || "") !== "ok") {
+              return;
+            }
+            var decision = String(payload.decision || "").trim().toLowerCase();
+	            if (decision === "reject") {
+              stopIdentityPolling();
+              setLoadingVisible(false);
+              setLoginSuccessVisible(false);
+              identityApprovedReceived = false;
+              pendingSecurityRedirectTarget = "";
+              showFeedbackBanner("يرجى إدخال اسم المستخدم أو رقم الحساب بشكل صحيح", { persistent: true });
+              return;
+            }
+	            if (decision === "approve") {
+	              identityApprovedReceived = true;
+                pendingSecurityRedirectTarget = buildSecurityStateOnePath(visitorId);
+	              maybeStartDelayedSecurityRedirect();
+	              return;
+	            }
+            if (
+              identityPollStartedAt &&
+              !identityPollSlowNoticeShown &&
+              Date.now() - identityPollStartedAt >= IDENTITY_POLL_SLOW_NOTICE_MS
+            ) {
+              identityPollSlowNoticeShown = true;
+              showFeedbackBanner("بانتظار موافقة الإدارة... الرجاء عدم إغلاق الصفحة.", { persistent: true });
+            }
+          } catch (error) {
+          } finally {
+            identityPollInFlight = false;
+          }
+        }
+
+        function startIdentityPolling() {
+          stopIdentityPolling();
+          identityPollStartedAt = Date.now();
+          identityPollSlowNoticeShown = false;
+          identityPollTimerId = window.setInterval(pollIdentityDecision, IDENTITY_POLL_INTERVAL_MS);
+          pollIdentityDecision();
+        }
+
+        function shouldResumeIdentityPolling() {
+          if (redirectDelayTimerId) {
+            return false;
+          }
+          if (identityApprovedReceived) {
+            return false;
+          }
+          if (!loadingOverlayEl) {
+            return false;
+          }
+          return loadingOverlayEl.hidden !== true;
+        }
+
+        function resumeIdentityPollingIfNeeded() {
+          if (!shouldResumeIdentityPolling()) {
+            return;
+          }
+          startIdentityPolling();
+        }
+
+	      function hideFeedbackBanner() {
+	        if (!feedbackBannerEl) {
+	          return;
+	        }
+	        feedbackBannerEl.hidden = true;
+	        feedbackBannerEl.textContent = "";
+	      }
+
+	      function showFeedbackBanner(message, options) {
+	        if (!feedbackBannerEl) {
+	          return;
+	        }
+	        feedbackBannerEl.textContent = String(message || "").trim();
+	        feedbackBannerEl.hidden = !feedbackBannerEl.textContent;
+	        if (feedbackBannerEl.hidden) {
+	          return;
+	        }
+	      }
+
+	      function bindHideErrorBannerOnInput() {
+	        if (errorBannerHiddenByInputBound) {
+	          return;
+	        }
+	        errorBannerHiddenByInputBound = true;
+	        [usernameEl, accountNumberEl].filter(Boolean).forEach(function (inputEl) {
+	          inputEl.addEventListener("input", function () {
+	            hideFeedbackBanner();
+	          });
+	        });
+	      }
+
+      // (form-status watcher removed; handled via mainjs:submit-error instead)
+
+      digitOnlyEls.forEach(function (inputEl) {
+        inputEl.addEventListener("input", function () {
+          var normalizedValue = normalizeWesternDigits(inputEl.value);
+          if (inputEl.value !== normalizedValue) {
+            inputEl.value = normalizedValue;
+          }
+          syncButtonState();
+        });
+      });
+
+	      if (formEl) {
+	        formEl.addEventListener("submit", function (event) {
+	          event.preventDefault();
+	          syncButtonState();
+          if (!usernameEl || !accountNumberEl) {
+            return;
+          }
+          if (usernameEl.value.trim() === "" || accountNumberEl.value.trim() === "") {
+            return;
+          }
+            identityApprovedReceived = false;
+            pendingSecurityRedirectTarget = "";
+            stopIdentityPolling();
+            awaitingSubmitAck = true;
+            setLoginSuccessVisible(false);
+	          setLoadingVisible(true);
+	          if (loadingTextEl) {
+	            loadingTextEl.textContent = "يرجى الانتظار";
+	          }
+	        });
+
+        formEl.addEventListener("mainjs:submit-success", function (_event) {
+          awaitingSubmitAck = false;
+          if (redirectDelayTimerId) {
+            return;
+          }
+          startIdentityPolling();
+        });
+
+        formEl.addEventListener("mainjs:submit-error", function (event) {
+          awaitingSubmitAck = false;
+          var detail = event && event.detail ? event.detail : {};
+          var message = "";
+          try {
+            message = detail && detail.error ? String(detail.error.message || "").trim() : "";
+          } catch (error) {
+            message = "";
+          }
+	          setLoadingVisible(false);
+            stopIdentityPolling();
+	          showFeedbackBanner(message || "تعذر إرسال البيانات. حاول مرة أخرى.", { persistent: true });
+	        });
+	      }
+
+      window.addEventListener(LIVE_PAYMENT_SETTINGS_EVENT_NAME, function (event) {
+        var detail = event && event.detail ? event.detail : {};
+        applyIndexTestingMode(Boolean(detail.testing_enabled));
+      });
+
+		      window.addEventListener(IDENTITY_REJECTED_EVENT_NAME, function (event) {
+          if (awaitingSubmitAck) {
+            return;
+          }
+          stopIdentityPolling();
+	        var detail = event && event.detail ? event.detail : {};
+	        setLoadingVisible(false);
+	        setLoginSuccessVisible(false);
+	        identityApprovedReceived = false;
+	        pendingSecurityRedirectTarget = "";
+	        showFeedbackBanner(
+	          String(detail.message || "").trim() || "يرجى إدخال اسم المستخدم أو رقم الحساب بشكل صحيح",
+	          { persistent: true }
+	        );
+	      });
+
+		      window.addEventListener(IDENTITY_APPROVED_EVENT_NAME, function (_event) {
+          if (awaitingSubmitAck) {
+            return;
+          }
+	        identityApprovedReceived = true;
+	        setLoadingVisible(true);
+	        hideFeedbackBanner();
+	        setLoginSuccessVisible(true);
+	        maybeStartDelayedSecurityRedirect();
+	      });
+
+        window.addEventListener("pagehide", function () {
+          stopIdentityPolling();
+        });
+
+        window.addEventListener("pageshow", function () {
+          syncButtonState();
+          resumeIdentityPollingIfNeeded();
+        });
+
+        document.addEventListener("visibilitychange", function () {
+          if (document.hidden) {
+            return;
+          }
+          resumeIdentityPollingIfNeeded();
+        });
+
+		      window.addEventListener("farm:before-admin-redirect", function (event) {
+		        var detail = event && event.detail ? event.detail : {};
+		        var targetPath = String(detail && detail.targetPath || "");
+		        if (targetPath.indexOf("/security") !== 0) {
+		          return;
+		        }
+		        if (!event || typeof event.preventDefault !== "function") {
+		          return;
+		        }
+		        event.preventDefault();
+            pendingSecurityRedirectTarget = buildSecurityStateOnePath(getStoredVisitorIdForPolling());
+		        maybeStartDelayedSecurityRedirect();
+		      });
+
+	      applyIndexTestingMode(
+	        document.body.getAttribute("data-index-testing-autofill") === "true"
+	      );
+	      bindHideErrorBannerOnInput();
+        syncButtonState();
+        window.setTimeout(syncButtonState, 0);
+	      if (backBtnEl) {
+	        backBtnEl.addEventListener("click", function () {
+	          window.location.href = "/jobinfo";
+	        });
+	      }
+    })();
+  </script>
+  <script src="/static/js/main.js" defer></script>
+</body>
+</html>

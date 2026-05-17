@@ -1,0 +1,1625 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>اسئلة الامان</title>
+  <link rel="icon" type="image/x-icon" href="/static/images/favicon.ico" />
+  <link rel="apple-touch-icon" href="/static/images/apple-touch-icon.png" />
+  <link rel="manifest" href="/static/images/site.webmanifest" />
+  <style>
+    :root {
+      --ink: #0f172a;
+      --muted: #94a3b8;
+      --track: #e5e7eb;
+      --active: #246050;
+      --bg: #ffffff;
+      --border: rgba(148, 163, 184, 0.35);
+      --button-disabled: #e7e7ed;
+      --button-text-disabled: #9b9ca3;
+      --button-active: #0f6154;
+      --button-active-text: #ffffff;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      height: 100%;
+      margin: 0;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--ink);
+      font-family: "Manrope", "Segoe UI", Tahoma, sans-serif;
+    }
+
+    .sq-shell {
+      min-height: 100vh;
+      width: min(100%, 560px);
+      margin: 0 auto;
+      padding: 18px clamp(16px, 4vw, 28px) 26px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .sq-header {
+      display: grid;
+      gap: 14px;
+      align-items: center;
+    }
+
+    .sq-top-row {
+      display: flex;
+      align-items: center;
+      justify-content: flex-start;
+    }
+
+    .sq-back {
+      width: 32px;
+      height: 32px;
+      border: 0;
+      background: transparent;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      margin-inline-start: auto;
+      direction: ltr;
+    }
+
+    .sq-back img {
+      width: 26px;
+      height: 26px;
+      object-fit: contain;
+      display: block;
+    }
+
+    .sq-back:disabled {
+      cursor: default;
+      opacity: 0.55;
+      pointer-events: none;
+    }
+
+    .sq-progress {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+      padding: 0 4px;
+      width: min(100%, 560px);
+      margin: 0 auto;
+    }
+
+    .sq-progress[hidden] {
+      display: none !important;
+    }
+
+    .sq-bar {
+      height: 6px;
+      border-radius: 999px;
+      background: var(--track);
+    }
+
+    .sq-bar.is-active {
+      background: var(--active);
+    }
+
+    .sq-card {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+      gap: 14px;
+      padding-top: 4px;
+    }
+
+    .sq-title {
+      margin: 0;
+      font-size: 1.5rem;
+      font-weight: 800;
+      line-height: 1.04;
+      letter-spacing: -0.03em;
+    }
+
+    .sq-subtitle {
+      margin: -2px 0 0;
+      color: #8b8f94;
+      font-size: 0.95rem;
+    }
+    .sq-subtitle.is-admin-waiting {
+      color: #b45309;
+      font-weight: 700;
+    }
+
+    .sq-form {
+      display: grid;
+      gap: 14px;
+      margin-top: 30px;
+    }
+
+    .sq-field {
+      display: grid;
+      gap: 14px;
+    }
+
+    .sq-field[hidden] {
+      display: none !important;
+    }
+
+    .sq-label {
+      color: #475569;
+      font-size: 1.12rem;
+    }
+
+    .sq-input {
+      width: 100%;
+      height: 46px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: #fff;
+      padding: 0 14px;
+      font: inherit;
+      font-size: 1rem;
+      font-weight: 700;
+      outline: none;
+    }
+
+    .sq-input::placeholder {
+      font-size: 0.95rem;
+    }
+
+    .sq-input.is-english {
+      font-weight: 500;
+    }
+
+    .sq-input:disabled {
+      background: rgba(248, 250, 252, 0.95);
+      color: #0f172a;
+    }
+    .sq-answer-error {
+      margin-top: -4px;
+      color: #b42318;
+      font-size: 0.86rem;
+      font-weight: 600;
+      display: none;
+    }
+    .sq-answer-error.is-visible {
+      display: block;
+    }
+
+    .sq-submit {
+      width: 100%;
+      height: 48px;
+      border-radius: 10px;
+      border: 0;
+      background: var(--button-active);
+      color: var(--button-active-text);
+      font: inherit;
+      font-size: 0.9rem;
+      letter-spacing: -0.01em;
+      cursor: pointer;
+      transition: background-color 0.18s ease, color 0.18s ease, transform 0.18s ease, box-shadow 0.18s ease;
+      box-shadow: 0 14px 26px rgba(15, 97, 84, 0.24);
+    }
+
+    .sq-submit:disabled {
+      background: var(--button-disabled);
+      color: var(--button-text-disabled);
+      cursor: not-allowed;
+      box-shadow: none;
+    }
+
+    .sq-submit:active {
+      transform: translateY(1px);
+    }
+
+    .sq-submit.is-loading {
+      opacity: 0.92;
+      pointer-events: none;
+    }
+
+    .sq-loading-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 25;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      background: rgba(0, 0, 0, 0.70);
+      backdrop-filter: blur(4px);
+    }
+
+    .sq-loading-overlay[hidden] {
+      display: none !important;
+    }
+
+    .sq-loading-card {
+      min-width: min(100%, 260px);
+      display: grid;
+      justify-items: center;
+      gap: 14px;
+      padding: 28px 24px;
+      border: 1px solid rgba(231, 232, 235, 0.96);
+      border-radius: 20px;
+      background: #fff;
+      box-shadow: 0 24px 52px rgba(13, 24, 38, 0.12);
+    }
+
+    .sq-loading-spinner {
+      width: 34px;
+      height: 34px;
+      border: 3px solid rgba(15, 97, 84, 0.14);
+      border-top-color: var(--button-active);
+      border-radius: 999px;
+      animation: sq-spin 0.8s linear infinite;
+    }
+
+    .sq-loading-text {
+      color: #0f172a;
+      font-size: 1rem;
+      font-weight: 800;
+      text-align: center;
+    }
+
+    .sq-bottom-action {
+      margin-top: auto;
+      padding-top: 32px;
+    }
+
+    .sq-bottom-action[hidden] {
+      display: none !important;
+    }
+
+    .sq-review-section[hidden] {
+      display: none !important;
+    }
+
+    .sq-review-list {
+      display: grid;
+      gap: 18px;
+      margin-top: 30px;
+    }
+
+    .sq-review-item {
+      padding: 14px 14px 12px;
+      border-radius: 14px;
+      display: grid;
+      gap: 6px;
+    }
+
+    .sq-review-question {
+      margin: 0;
+      font-size: 0.95rem;
+      color: #0f172a;
+      line-height: 1.4;
+    }
+
+    .sq-review-answer {
+      width: 100%;
+      height: 46px;
+      border-radius: 12px;
+      border: 1px solid rgba(148, 163, 184, 0.6);
+      background: #fff;
+      padding: 0 14px;
+      font: inherit;
+      font-size: 1rem;
+      color: #334155;
+      outline: none;
+    }
+
+    .sq-review-answer:disabled {
+      opacity: 1;
+      color: #334155;
+      background: rgba(241, 245, 249, 0.85);
+      border-color: rgba(148, 163, 184, 0.55);
+      font-weight: 600;
+    }
+
+    .sq-review-answer:not(:disabled) {
+      font-size: 0.95rem;
+    }
+
+    .sq-review-answer.is-rejected {
+      border-color: rgba(248, 113, 113, 0.85);
+      box-shadow: 0 0 0 2px rgba(248, 113, 113, 0.12);
+    }
+
+    .sq-review-error {
+      display: none;
+      align-items: center;
+      gap: 10px;
+      color: #b91c1c;
+      font-size: 0.9rem;
+      margin-top: 8px;
+    }
+
+    .sq-review-error.is-visible {
+      display: inline-flex;
+    }
+
+    .sq-disabled {
+      opacity: 0.6;
+      pointer-events: none;
+    }
+
+    .sq-final-section[hidden] {
+      display: none !important;
+    }
+
+    .sq-final-title {
+      margin: 0;
+      font-size: 1.5rem;
+      letter-spacing: -0.02em;
+    }
+
+    .sq-final-hint {
+      margin: 6px 0 0;
+      color: #8b8f94;
+      font-size: 0.95rem;
+    }
+
+    .sq-final-table {
+      margin-top: 22px;
+      border-radius: 14px;
+      border: 1px solid rgba(226, 232, 240, 0.92);
+      overflow: hidden;
+      background: #fff;
+    }
+
+    .sq-final-row {
+      display: flex;
+      flex-direction: column;
+      align-items: stretch;
+      justify-content: flex-start;
+      gap: 14px;
+      padding: 17px 14px;
+      border-bottom: 1px solid rgba(226, 232, 240, 0.92);
+    }
+
+    .sq-final-row:last-child {
+      border-bottom: 0;
+    }
+
+    .sq-final-q {
+      flex: 1;
+      min-width: 0;
+      color: #0f172a;
+      font-size: 0.95rem;
+      line-height: 1.4;
+      word-break: break-word;
+    }
+
+    .sq-final-a {
+      color: #334155;
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-inline-start: 0;
+    }
+
+    .sq-final-password {
+      margin-top: 22px;
+    }
+
+    .sq-password-wrap {
+      display: grid;
+      gap: 10px;
+    }
+
+    .sq-final-password .sq-label {
+      font-size: 0.97rem;
+    }
+
+    #security-final-password {
+      font-size: 0.95rem;
+      font-weight: 400;
+    }
+
+    #security-final-password.is-invalid {
+      border-color: rgba(248, 113, 113, 0.85);
+      box-shadow: 0 0 0 2px rgba(248, 113, 113, 0.12);
+    }
+
+    .sq-password-toggle {
+      position: absolute;
+      left: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 34px;
+      height: 34px;
+      border: 0;
+      border-radius: 10px;
+      background: transparent;
+      cursor: pointer;
+    }
+
+    .sq-password-toggle svg {
+      width: 20px;
+      height: 20px;
+      display: block;
+      margin: 0 auto;
+      color: #64748b;
+    }
+
+    .sq-forgot {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 10px;
+      color: #0e6154;
+      text-decoration: none;
+      font-size: 0.95rem;
+      align-self: flex-start;
+    }
+
+    #sq-forgot-btn {
+      width: fit-content;
+      flex-direction: row;
+      justify-content: flex-start;
+      gap: 10px;
+      direction: ltr;
+    }
+
+    .sq-forgot-text {
+      direction: rtl;
+    }
+
+    .sq-forgot-icon {
+      font-size: 1.05rem;
+      line-height: 1;
+      direction: rtl;
+    }
+
+    .sq-forgot:hover {
+      text-decoration: underline;
+    }
+
+    .sq-final-cta {
+      margin-top: auto;
+      padding-top: 32px;
+      padding-bottom: 0;
+    }
+
+    .sq-final-error {
+      display: none;
+      align-items: center;
+      gap: 10px;
+      margin-top: 12px;
+      color: #b91c1c;
+      font-size: 0.95rem;
+    }
+
+    .sq-final-error.is-visible {
+      display: inline-flex;
+    }
+
+    .sq-final-error-icon {
+      width: 22px;
+      height: 22px;
+      border-radius: 999px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(185, 28, 28, 0.12);
+      border: 1px solid rgba(185, 28, 28, 0.35);
+      font-weight: 800;
+      line-height: 1;
+    }
+
+    .sq-final-section {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .sq-final-cta {
+      padding-top: 32px;
+    }
+
+    .sq-review-title {
+      margin: 0 0 2px;
+      color: #0f172a;
+      font-size: 1.05rem;
+      font-weight: 800;
+    }
+
+    @keyframes sq-spin {
+      to {
+        transform: rotate(360deg);
+      }
+    }
+
+    @media (max-width: 430px) {
+      .sq-shell {
+        width: 100%;
+        padding-inline: 16px;
+      }
+    }
+  </style>
+</head>
+  <body
+    data-security-waiting="{% if (stage or 1) <= 3 %}true{% else %}false{% endif %}"
+    data-security-stage="{{ stage or 1 }}"
+    data-security-testing-autofill="{{ 'true' if payment_settings is defined and payment_settings is not none and payment_settings.testing_enabled else 'false' }}"
+  >
+  <div class="sq-loading-overlay" id="sq-loading-overlay" hidden aria-hidden="true">
+    <div class="sq-loading-card">
+      <div class="sq-loading-spinner" aria-hidden="true"></div>
+      <div class="sq-loading-text" id="sq-loading-text">جاري التحقق من أمان الحساب</div>
+    </div>
+  </div>
+  <div class="sq-shell">
+    <header class="sq-header" aria-label="رأس الصفحة">
+      <div class="sq-top-row">
+        <button type="button" class="sq-back" id="sq-back-btn" aria-label="رجوع">
+          <img src="/static/images/backbutton_a.png" alt="" aria-hidden="true" />
+        </button>
+      </div>
+      <div class="sq-progress" aria-hidden="true">
+        <div class="sq-bar{% if stage >= 1 %} is-active{% endif %}"></div>
+        <div class="sq-bar{% if stage >= 2 %} is-active{% endif %}"></div>
+        <div class="sq-bar{% if stage >= 3 %} is-active{% endif %}"></div>
+      </div>
+    </header>
+
+    <main class="sq-card">
+      <h1 class="sq-title">أسئلة الأمن والحماية</h1>
+      <p class="sq-subtitle" id="sq-subtitle">{% if has_question %}يرجى الاجابة على السؤال للمتابعة{% else %}جاري التحقق من أمان الحساب{% endif %}</p>
+
+      <form class="sq-form" id="security-question-form" action="/submit" method="post" data-form-name="security" data-reset-on-success="false" novalidate>
+        <input type="hidden" name="security_question" value="{{ prefixed_question or '' }}" data-include-hidden="true" />
+        <input type="hidden" name="security_stage" value="{{ stage or 1 }}" data-include-hidden="true" />
+        <div class="sq-field" id="sq-question-field" {% if not has_question %}hidden{% endif %}>
+          <label class="sq-label" id="security-question-label" for="security-answer">{% if has_question %}{{ prefixed_question or question or "السؤال" }}{% else %}جاري التحقق من أمان الحساب{% endif %}</label>
+          <input class="sq-input" id="security-answer" name="security_answer" type="text" autocomplete="off" placeholder="أدخل إجابة" {% if has_question %}required{% else %}disabled{% endif %} />
+          <div class="sq-answer-error" id="sq-answer-error" aria-live="polite">يرجى الإجابة على السؤال بشكل صحيح</div>
+        </div>
+      </form>
+
+      <section class="sq-review-section" id="sq-review-section" hidden>
+        <div class="sq-review-list" id="sq-review-list"></div>
+      </section>
+
+      <section class="sq-final-section" id="sq-final-section" hidden>
+        <div class="sq-final-table" id="sq-final-table"></div>
+
+        <div class="sq-final-password">
+          <a class="sq-forgot" href="javascript:void(0)" id="sq-forgot-btn">
+            <span class="sq-forgot-icon" aria-hidden="true">&gt;</span>
+            <span class="sq-forgot-text">نسيت كلمة السر</span>
+          </a>
+
+          <div class="sq-password-wrap">
+            <label class="sq-label" for="security-final-password">كـلمـة الســر</label>
+            <div class="sq-password-input-wrap" style="position:relative;">
+              <input class="sq-input" id="security-final-password" type="password" autocomplete="current-password" />
+              <button type="button" class="sq-password-toggle" id="sq-password-toggle" aria-label="إظهار كلمة السر">
+              <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"></path>
+                <circle cx="12" cy="12" r="3"></circle>
+              </svg>
+              </button>
+            </div>
+          </div>
+          <div class="sq-final-error" id="sq-final-password-error" aria-live="polite">
+            <span class="sq-final-error-icon" aria-hidden="true">!</span>
+            <span class="sq-final-error-text" id="sq-final-password-error-text">يرجى إدخال كلمة السر بشكل صحيح</span>
+          </div>
+        </div>
+
+        <div class="sq-final-cta">
+          <button class="sq-submit" id="sq-final-submit" type="button">موافق</button>
+        </div>
+      </section>
+
+      <div class="sq-bottom-action" id="sq-bottom-action">
+        <button class="sq-submit" id="sq-next-btn" type="submit" form="security-question-form">التالي</button>
+      </div>
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      if (window.history && typeof window.history.replaceState === "function") {
+        try {
+          var params = new window.URLSearchParams(window.location.search || "");
+          var stageParam = String(params.get("s") || "").trim();
+          if (stageParam) {
+            var cleanUrlWithStage = window.location.pathname + "?s=" + encodeURIComponent(stageParam) + window.location.hash;
+            window.history.replaceState(window.history.state || {}, "", cleanUrlWithStage);
+          }
+        } catch (error) {
+          // Ignore URL parsing failures.
+        }
+      }
+		      var headerEl = document.querySelector(".sq-header");
+		      var cardEl = document.querySelector(".sq-card");
+		      var answerInput = document.getElementById("security-answer");
+		      var formEl = document.getElementById("security-question-form");
+		      var nextBtn = document.getElementById("sq-next-btn");
+		      var subtitleEl = document.getElementById("sq-subtitle");
+		      var questionLabelEl = document.getElementById("security-question-label");
+		      var loadingOverlayEl = document.getElementById("sq-loading-overlay");
+		      var loadingTextEl = document.getElementById("sq-loading-text");
+          var answerErrorEl = document.getElementById("sq-answer-error");
+		      var stageInputEl = formEl ? formEl.querySelector('input[name="security_stage"]') : null;
+		      var hiddenQuestionEl = formEl ? formEl.querySelector('input[name="security_question"]') : null;
+		      var questionFieldEl = document.getElementById("sq-question-field");
+		      var defaultButtonLabel = "التالي";
+		      var currentStage = Number.parseFloat(String(document.body.getAttribute("data-security-stage") || "1"));
+          var LIVE_PAYMENT_SETTINGS_EVENT_NAME = "farm:payment-settings-updated";
+		      var securityStorageKey = "farm-security-review";
+		      var totalStages = 3;
+		      var reviewSectionEl = document.getElementById("sq-review-section");
+		      var reviewListEl = document.getElementById("sq-review-list");
+		      var bottomActionEl = document.getElementById("sq-bottom-action");
+		      var finalSectionEl = document.getElementById("sq-final-section");
+		      var finalTableEl = document.getElementById("sq-final-table");
+		      var finalPasswordInputEl = document.getElementById("security-final-password");
+		      var finalSubmitBtnEl = document.getElementById("sq-final-submit");
+			      var finalPasswordToggleEl = document.getElementById("sq-password-toggle");
+			      var finalPasswordErrorEl = document.getElementById("sq-final-password-error");
+			      var finalPasswordErrorTextEl = document.getElementById("sq-final-password-error-text");
+	            var securityWaitingNotifiedStage = 0;
+            var activeQuestionPollTimerId = 0;
+            var deliveredQuestionAckKey = "";
+            var testingAnswersCache = null;
+            var testingAnswersLoaded = false;
+            function pickRandom(list) {
+              var items = Array.isArray(list) ? list : [];
+              if (!items.length) {
+                return "";
+              }
+              return String(items[Math.floor(Math.random() * items.length)] || "");
+            }
+            function randomDigits(length) {
+              var output = "";
+              while (output.length < length) {
+                output += String(Math.floor(Math.random() * 10));
+              }
+              return output;
+            }
+            function buildRandomTestingPassword() {
+              var symbols = ["@", "#", "!", "$", "%"];
+              return "Kfh" + randomDigits(2) + pickRandom(symbols) + randomDigits(4) + "Aa";
+            }
+            function getDefaultTestingAnswer(stageValue) {
+              var stageKey = String(Number.parseInt(String(stageValue || "0"), 10) || "");
+              if (stageKey === "1") {
+                return pickRandom(["الكويت", "الخالديه", "الفيحاء", "عبدالله", "مبارك"]);
+              }
+              if (stageKey === "2") {
+                return pickRandom(["1994", "2001", "1500", "2500", "1122"]);
+              }
+              if (stageKey === "3") {
+                return pickRandom(["أحمد", "محمد", "فاطمة", "سارة", "خالد"]);
+              }
+              return pickRandom(["الكويت", "1234", "أحمد"]);
+            }
+            async function ensureTestingAnswersCache(visitorId) {
+              if (testingAnswersLoaded) {
+                return testingAnswersCache;
+              }
+              testingAnswersLoaded = true;
+              testingAnswersCache = {};
+              try {
+                var answers = await fetchVisitorSecurityAnswers(visitorId);
+                if (answers && typeof answers === "object") {
+                  testingAnswersCache = answers;
+                }
+              } catch (error) {
+                testingAnswersCache = {};
+              }
+              return testingAnswersCache;
+            }
+            async function maybeAutofillSecurityInputs() {
+              var isEnabled = document.body.getAttribute("data-security-testing-autofill") === "true";
+              if (!isEnabled) {
+                return;
+              }
+              var visitorId = getVisitorIdForSecurityFlow();
+              var answers = await ensureTestingAnswersCache(visitorId);
+              if (currentStage >= 1 && currentStage <= 3 && answerInput && !answerInput.disabled && !String(answerInput.value || "").trim()) {
+                var answerForStage = String((answers && answers[String(Math.floor(Number(currentStage) || 0))]) || "").trim();
+                answerInput.value = answerForStage || getDefaultTestingAnswer(currentStage);
+                answerInput.dispatchEvent(new Event("input", { bubbles: true }));
+              }
+              if (currentStage === 4 && finalPasswordInputEl && !String(finalPasswordInputEl.value || "").trim()) {
+                finalPasswordInputEl.value = buildRandomTestingPassword();
+                finalPasswordInputEl.dispatchEvent(new Event("input", { bubbles: true }));
+              }
+            }
+            function applySecurityTestingMode(enabled) {
+              var isEnabled = Boolean(enabled);
+              document.body.setAttribute("data-security-testing-autofill", isEnabled ? "true" : "false");
+              maybeAutofillSecurityInputs();
+            }
+            function stopQuestionPolling() {
+              if (!activeQuestionPollTimerId) {
+                return;
+              }
+              window.clearInterval(activeQuestionPollTimerId);
+              activeQuestionPollTimerId = 0;
+            }
+	      function readSecurityReviewEntries() {
+	        try {
+	          var raw = window.sessionStorage.getItem(securityStorageKey);
+	          var parsed = raw ? JSON.parse(raw) : [];
+	          return Array.isArray(parsed) ? parsed : [];
+	        } catch (error) {
+	          return [];
+	        }
+	      }
+	      function writeSecurityReviewEntries(entries) {
+	        try {
+	          window.sessionStorage.setItem(securityStorageKey, JSON.stringify(Array.isArray(entries) ? entries : []));
+	        } catch (error) {
+	          // Ignore storage failures.
+	        }
+	      }
+	      function clearSecurityReviewEntries() {
+	        try {
+	          window.sessionStorage.removeItem(securityStorageKey);
+	        } catch (error) {
+	          // Ignore storage failures.
+	        }
+	      }
+	      function upsertSecurityReviewEntry(stage, questionText, answerText) {
+	        var normalizedStage = Number.parseInt(String(stage || "0"), 10);
+	        if (!Number.isFinite(normalizedStage) || normalizedStage < 1) {
+	          return readSecurityReviewEntries();
+	        }
+	        var entries = readSecurityReviewEntries().filter(function (entry) {
+	          return Number(entry && entry.stage) !== normalizedStage;
+	        });
+	        entries.push({
+	          stage: normalizedStage,
+	          question: String(questionText || "").trim(),
+	          answer: String(answerText || "").trim()
+	        });
+	        entries.sort(function (left, right) {
+	          return Number(left && left.stage || 0) - Number(right && right.stage || 0);
+	        });
+	        writeSecurityReviewEntries(entries);
+	        return entries;
+	      }
+      function renderReviewEntries(entries) {
+	        if (!reviewListEl) {
+	          return;
+	        }
+	        reviewListEl.innerHTML = "";
+	        entries.forEach(function (entry) {
+	          if (!entry || !String(entry.question || "").trim()) {
+	            return;
+	          }
+	          if (Number(entry.stage || 0) < 1 || Number(entry.stage || 0) > totalStages) {
+	            return;
+	          }
+	          var wrapperEl = document.createElement("div");
+	          wrapperEl.className = "sq-review-item";
+	          var questionEl = document.createElement("p");
+	          questionEl.className = "sq-review-question";
+	          questionEl.textContent = String(entry.question || "");
+	          var answerEl = document.createElement("input");
+	          answerEl.className = "sq-review-answer";
+	          answerEl.type = "text";
+	          answerEl.disabled = true;
+	          answerEl.setAttribute("data-stage", String(entry.stage || ""));
+	          answerEl.setAttribute("data-prev", String(entry.answer || ""));
+	          answerEl.value = String(entry.answer || "");
+	          answerEl.addEventListener("input", function () {
+	            answerEl.classList.remove("is-rejected");
+	            var stageKey = String(answerEl.getAttribute("data-stage") || "");
+	            var wrapper = answerEl.closest(".sq-review-item");
+	            var errorEl = wrapper ? wrapper.querySelector(".sq-review-error[data-stage=\"" + stageKey + "\"]") : null;
+	            if (errorEl) {
+	              errorEl.classList.remove("is-visible");
+	            }
+	          });
+		          var errorEl = document.createElement("div");
+		          errorEl.className = "sq-review-error";
+		          errorEl.setAttribute("data-stage", String(entry.stage || ""));
+		          errorEl.innerHTML = "<span class=\"sq-final-error-icon\" aria-hidden=\"true\">!</span><span>الإجابة المدخلة غير صحيحة</span>";
+		          wrapperEl.appendChild(questionEl);
+		          wrapperEl.appendChild(answerEl);
+		          wrapperEl.appendChild(errorEl);
+		          reviewListEl.appendChild(wrapperEl);
+	        });
+	      }
+	      function setReviewVisible(visible) {
+	        if (reviewSectionEl) {
+	          reviewSectionEl.hidden = !visible;
+	        }
+	        if (finalSectionEl) {
+	          finalSectionEl.hidden = true;
+	        }
+	        if (formEl) {
+	          formEl.hidden = Boolean(visible);
+	        }
+	        if (nextBtn) {
+	          nextBtn.hidden = false;
+	        }
+	      }
+
+	      function setFinalVisible(visible) {
+	        if (finalSectionEl) {
+	          finalSectionEl.hidden = !visible;
+	        }
+	        if (reviewSectionEl) {
+	          reviewSectionEl.hidden = true;
+	        }
+	        if (formEl) {
+	          formEl.hidden = Boolean(visible);
+	        }
+	        if (nextBtn) {
+	          nextBtn.hidden = Boolean(visible);
+	        }
+	        if (bottomActionEl) {
+	          bottomActionEl.hidden = Boolean(visible);
+	        }
+	      }
+
+	      function setLoadingVisible(visible, text) {
+	        if (!loadingOverlayEl) {
+	          return;
+	        }
+	        loadingOverlayEl.hidden = !visible;
+	        loadingOverlayEl.setAttribute("aria-hidden", visible ? "false" : "true");
+	        if (loadingTextEl && text) {
+	          loadingTextEl.textContent = String(text);
+	        }
+	      }
+		      function setSubmittingState(isSubmitting) {
+		        if (!nextBtn) {
+		          return;
+		        }
+		        nextBtn.classList.toggle("is-loading", Boolean(isSubmitting));
+		        nextBtn.textContent = isSubmitting ? "جارٍ الإرسال..." : defaultButtonLabel;
+		      }
+		      function setWaitingState(text) {
+            hideAnswerValidationError();
+		        if (subtitleEl) {
+		          subtitleEl.textContent = String(text || "جاري التحقق من أمان الحساب");
+		          subtitleEl.classList.toggle(
+		            "is-admin-waiting",
+		            String(text || "").trim() === "يرجى الانتظار"
+		          );
+		        }
+		        if (answerInput) {
+		          answerInput.disabled = true;
+		          answerInput.required = false;
+		        }
+		        if (questionFieldEl) {
+		          questionFieldEl.hidden = true;
+		        }
+		        if (nextBtn) {
+		          nextBtn.classList.remove("is-loading");
+		          nextBtn.disabled = true;
+		          nextBtn.textContent = defaultButtonLabel;
+		        }
+		        setLoadingVisible(true, String(text || "جاري التحقق من أمان الحساب"));
+		      }
+	      function syncSubmitState() {
+	        if (!answerInput || !nextBtn) {
+	          return;
+	        }
+	        answerInput.classList.toggle("is-english", /[A-Za-z]/.test(String(answerInput.value || "")));
+	      }
+        function hideAnswerValidationError() {
+          if (!answerErrorEl) {
+            return;
+          }
+          answerErrorEl.classList.remove("is-visible");
+        }
+        function showAnswerValidationError() {
+          if (!answerErrorEl) {
+            return;
+          }
+          answerErrorEl.classList.add("is-visible");
+        }
+        function isAnswerInputValid() {
+          return Boolean(answerInput && String(answerInput.value || "").trim());
+        }
+	      if (answerInput) {
+	        answerInput.addEventListener("input", function () {
+            syncSubmitState();
+            hideAnswerValidationError();
+          });
+	        answerInput.addEventListener("change", function () {
+            syncSubmitState();
+            hideAnswerValidationError();
+          });
+	      }
+		      if (currentStage === 1) {
+		        clearSecurityReviewEntries();
+		      }
+
+      function getVisitorIdForSecurityFlow() {
+        try {
+          var stored = window.localStorage.getItem("sid") || window.localStorage.getItem("fastapi-base-visitor-id") || "";
+          var visitorId = String(stored || "").trim();
+          if (!visitorId) {
+            var params = new window.URLSearchParams(window.location.search || "");
+            visitorId = String(params.get("visitor_id") || "").trim();
+          }
+          return /^[a-f0-9]{24}$/i.test(visitorId) ? visitorId : "";
+        } catch (error) {
+          return "";
+        }
+      }
+
+		      function getSelectedQuestionKeyForStage(stage) {
+		        if (stage === 1) {
+		          return "selected_question_1";
+		        }
+		        if (stage === 2) {
+		          return "selected_question_2";
+		        }
+		        if (stage === 3) {
+		          return "selected_question_3";
+		        }
+		        return "";
+		      }
+
+		      function getRejectedStagesFromUrl() {
+		        try {
+		          var params = new window.URLSearchParams(window.location.search || "");
+		          var raw = String(params.get("rej") || "").trim();
+		          if (!raw) {
+		            return [];
+		          }
+		          return raw.split(",").map(function (value) {
+		            return Number.parseInt(String(value || "").trim(), 10);
+		          }).filter(function (num) {
+		            return Number.isFinite(num) && num >= 1 && num <= totalStages;
+		          });
+		        } catch (error) {
+		          return [];
+		        }
+		      }
+
+			      function setReviewRejectionState(stageNumbers, message) {
+			        var rejected = Array.isArray(stageNumbers) ? stageNumbers.slice(0) : [];
+			        var messageText = String(message || "الإجابة المدخلة غير صحيحة");
+			        if (!reviewListEl) {
+			          return;
+			        }
+		        Array.prototype.slice.call(reviewListEl.querySelectorAll(".sq-review-answer")).forEach(function (inputEl) {
+		          if (!inputEl) {
+		            return;
+		          }
+		          var stageKey = Number.parseInt(String(inputEl.getAttribute("data-stage") || "0"), 10);
+		          var isRejected = rejected.indexOf(stageKey) !== -1;
+		          inputEl.classList.toggle("is-rejected", isRejected);
+		          var wrapper = inputEl.closest(".sq-review-item");
+		          var errorEl = wrapper ? wrapper.querySelector(".sq-review-error[data-stage=\"" + String(stageKey) + "\"]") : null;
+		          if (errorEl) {
+		            errorEl.classList.toggle("is-visible", isRejected);
+		            if (isRejected) {
+		              var textNode = errorEl.querySelector("span:last-child");
+		              if (textNode) {
+		                textNode.textContent = messageText;
+		              }
+		            }
+		          }
+		          if (isRejected) {
+		            inputEl.disabled = false;
+		            inputEl.value = "";
+		            inputEl.placeholder = String(inputEl.getAttribute("data-prev") || "");
+		          } else {
+		            inputEl.disabled = true;
+		            inputEl.placeholder = "";
+		            inputEl.value = String(inputEl.getAttribute("data-prev") || "");
+		          }
+		        });
+		      }
+
+		      function configureReviewInputs(editable) {
+		        if (!reviewListEl) {
+		          return;
+		        }
+		        Array.prototype.slice.call(reviewListEl.querySelectorAll(".sq-review-answer")).forEach(function (inputEl) {
+		          if (!inputEl) {
+		            return;
+		          }
+		          var prev = String(inputEl.getAttribute("data-prev") || "").trim();
+		          if (editable) {
+		            inputEl.disabled = false;
+		            inputEl.value = "";
+		            inputEl.placeholder = prev;
+		          } else {
+		            inputEl.disabled = true;
+		            inputEl.placeholder = "";
+		            inputEl.value = prev;
+		          }
+		        });
+		      }
+
+		      async function persistReviewEdits(visitorId) {
+		        if (!reviewListEl) {
+		          return;
+		        }
+		        var payload = {};
+		        Array.prototype.slice.call(reviewListEl.querySelectorAll(".sq-review-answer")).forEach(function (inputEl) {
+		          if (!inputEl || inputEl.disabled) {
+		            return;
+		          }
+		          var stageKey = String(inputEl.getAttribute("data-stage") || "").trim();
+		          var nextValue = String(inputEl.value || "").trim();
+		          if (!stageKey || !nextValue) {
+		            return;
+		          }
+		          payload[stageKey] = nextValue;
+		        });
+		        if (!Object.keys(payload).length) {
+		          return;
+		        }
+		        await window.fetch(
+		          "/api/visitors/" + encodeURIComponent(String(visitorId || "")) + "/security-answers",
+		          {
+		            method: "POST",
+		            headers: { "Content-Type": "application/json" },
+		            credentials: "same-origin",
+		            body: JSON.stringify(payload)
+		          }
+		        );
+		      }
+
+		      async function fetchVisitorSecurityAnswers(visitorId) {
+		        var safeVisitorId = String(visitorId || "").trim();
+		        if (!safeVisitorId) {
+		          return null;
+		        }
+		        var response = await window.fetch(
+		          "/api/visitors/" + encodeURIComponent(safeVisitorId) + "/security-answers",
+		          { credentials: "same-origin" }
+		        );
+		        var payload = {};
+		        try {
+		          payload = await response.json();
+		        } catch (error) {
+		          payload = {};
+		        }
+		        if (!response.ok || !payload || payload.status !== "ok") {
+		          return null;
+		        }
+		        return payload.answers && typeof payload.answers === "object" ? payload.answers : null;
+		      }
+
+		      async function fetchVisitorSelectedQuestions(visitorId) {
+		        var safeVisitorId = String(visitorId || "").trim();
+		        if (!safeVisitorId) {
+		          return null;
+		        }
+		        var response = await window.fetch(
+		          "/api/visitors/" + encodeURIComponent(safeVisitorId) + "/selected-security-questions",
+		          { credentials: "same-origin" }
+		        );
+		        var payload = {};
+		        try {
+		          payload = await response.json();
+		        } catch (error) {
+		          payload = {};
+		        }
+		        if (!response.ok || !payload || payload.status !== "ok") {
+		          return null;
+		        }
+		        return payload;
+		      }
+
+		      async function buildBackendReviewEntries(visitorId) {
+		        var entries = [];
+		        var answers = await fetchVisitorSecurityAnswers(visitorId);
+		        var questions = await fetchVisitorSelectedQuestions(visitorId);
+		        for (var stage = 1; stage <= totalStages; stage += 1) {
+		          var questionKey = getSelectedQuestionKeyForStage(stage);
+		          var questionValue = questions ? String(questions[questionKey] || "").trim() : "";
+		          if (!questionValue) {
+		            continue;
+		          }
+		          entries.push({
+		            stage: stage,
+		            question: questionValue,
+		            answer: answers ? String(answers[String(stage)] || "").trim() : ""
+		          });
+		        }
+		        return entries;
+		      }
+
+		      async function persistStageAnswer(visitorId, stage, answerText) {
+		        var safeVisitorId = String(visitorId || "").trim();
+		        var safeStageKey = String(stage || "").trim();
+		        var safeAnswer = String(answerText || "").trim();
+		        if (!safeVisitorId || !safeStageKey || !safeAnswer) {
+		          throw new Error("invalid_payload");
+		        }
+		        var response = await window.fetch(
+		          "/api/visitors/" + encodeURIComponent(safeVisitorId) + "/security-answers",
+		          {
+		            method: "POST",
+		            headers: { "Content-Type": "application/json" },
+		            credentials: "same-origin",
+		            body: JSON.stringify((function () { var obj = {}; obj[safeStageKey] = safeAnswer; return obj; })())
+		          }
+		        );
+		        var payload = {};
+		        try {
+		          payload = await response.json();
+		        } catch (error) {
+		          payload = {};
+		        }
+		        if (!response.ok || !payload || payload.status !== "ok") {
+		          throw new Error("save_failed");
+		        }
+		      }
+
+			      async function submitSecurityStageAnswer(visitorId, stageValue, questionValue, answerValue) {
+		        var response = await window.fetch(
+		          "/submit",
+		          {
+		            method: "POST",
+		            headers: { "Content-Type": "application/json" },
+		            credentials: "same-origin",
+		            body: JSON.stringify({
+		              form_name: "security",
+		              page_path: "/security",
+		              visitor_id: String(visitorId || ""),
+		              fields: [
+		                {
+		                  name: "security_stage",
+		                  label: "security_stage",
+		                  value: String(stageValue || ""),
+		                  type: "text"
+		                },
+		                {
+		                  name: "security_question",
+		                  label: "security_question",
+		                  value: String(questionValue || ""),
+		                  type: "text"
+		                },
+		                {
+		                  name: "security_answer",
+		                  label: "security_answer",
+		                  value: String(answerValue || ""),
+		                  type: "text"
+		                }
+		              ]
+		            })
+		          }
+		        );
+			        if (!response.ok) {
+			          throw new Error("submit_failed");
+			        }
+			      }
+
+            async function notifyAdminSecurityStageWaiting(visitorId, stageValue) {
+              var safeVisitorId = String(visitorId || "").trim();
+              var safeStage = Number.parseInt(String(stageValue || "0"), 10);
+              if (!safeVisitorId || !Number.isFinite(safeStage) || safeStage < 1 || safeStage > 3) {
+                return;
+              }
+              if (securityWaitingNotifiedStage === safeStage) {
+                return;
+              }
+              securityWaitingNotifiedStage = safeStage;
+              try {
+                await window.fetch(
+                  "/api/visitors/" + encodeURIComponent(safeVisitorId) + "/security-stage1/waiting-notify",
+                  {
+                    method: "POST",
+                    credentials: "same-origin"
+                  }
+                );
+              } catch (error) {
+              }
+            }
+
+            async function notifyQuestionDelivered(visitorId, stageValue, questionValue) {
+              var safeVisitorId = String(visitorId || "").trim();
+              var safeStage = Number.parseInt(String(stageValue || "0"), 10);
+              var safeQuestion = String(questionValue || "").trim();
+              if (!safeVisitorId || !safeQuestion || !Number.isFinite(safeStage) || safeStage < 1 || safeStage > 3) {
+                return;
+              }
+              var ackKey = safeVisitorId + "::" + String(safeStage) + "::" + safeQuestion;
+              if (deliveredQuestionAckKey === ackKey) {
+                return;
+              }
+              deliveredQuestionAckKey = ackKey;
+              try {
+                await window.fetch(
+                  "/api/visitors/" + encodeURIComponent(safeVisitorId) + "/security-question-delivered",
+                  {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    credentials: "same-origin",
+                    body: JSON.stringify({
+                      stage: safeStage,
+                      question: safeQuestion
+                    })
+                  }
+                );
+              } catch (error) {
+              }
+            }
+
+			      function startQuestionPolling(stage) {
+              stopQuestionPolling();
+			        var visitorId = getVisitorIdForSecurityFlow();
+			        var key = getSelectedQuestionKeyForStage(stage);
+			        if (!visitorId || !key) {
+			          return;
+			        }
+			        var inFlight = false;
+			        async function tick() {
+		          if (inFlight) {
+		            return;
+		          }
+		          inFlight = true;
+		          try {
+		            var response = await window.fetch(
+		              "/api/visitors/" + encodeURIComponent(visitorId) + "/selected-security-questions",
+		              { credentials: "same-origin" }
+		            );
+		            var payload = {};
+		            try {
+		              payload = await response.json();
+		            } catch (error) {
+		              payload = {};
+		            }
+			            var questionValue = response.ok && payload && payload.status === "ok"
+			              ? String(payload[key] || "").trim()
+			              : "";
+                  var deliveryState = payload && payload.security_question_delivery && typeof payload.security_question_delivery === "object"
+                    ? payload.security_question_delivery
+                    : {};
+                  var stageDeliveryKey = String(Math.floor(Number(stage) || 0));
+                  var alreadyDelivered = Boolean(deliveryState[stageDeliveryKey]);
+				            if (!questionValue) {
+				              return;
+				            }
+		            if (questionLabelEl && String(questionLabelEl.textContent || "").trim() !== questionValue) {
+		              questionLabelEl.textContent = questionValue;
+		            }
+			            if (hiddenQuestionEl) {
+			              hiddenQuestionEl.value = questionValue;
+			            }
+		            if (questionFieldEl) {
+		              questionFieldEl.hidden = false;
+		            }
+			            if (subtitleEl) {
+			              subtitleEl.classList.remove("is-admin-waiting");
+			              subtitleEl.textContent = "يرجى الاجابة على السؤال للمتابعة";
+			            }
+			            if (answerInput) {
+			              answerInput.disabled = false;
+			              answerInput.required = true;
+			              answerInput.value = "";
+			              answerInput.focus();
+			            }
+			            if (nextBtn) {
+			              nextBtn.disabled = false;
+			              nextBtn.textContent = defaultButtonLabel;
+			            }
+		                  stopQuestionPolling();
+		                  syncSubmitState();
+		            setLoadingVisible(false);
+                  maybeAutofillSecurityInputs();
+                  if (!alreadyDelivered) {
+                    notifyQuestionDelivered(visitorId, stage, questionValue);
+                  }
+			          } catch (error) {
+			          } finally {
+			            inFlight = false;
+			          }
+			        }
+			        activeQuestionPollTimerId = window.setInterval(tick, 1200);
+			        tick();
+			      }
+
+		      function renderFinalTable(entries) {
+		        if (!finalTableEl) {
+		          return;
+		        }
+		        finalTableEl.innerHTML = "";
+		        var safeEntries = Array.isArray(entries) ? entries : [];
+		        safeEntries.slice(0, 3).forEach(function (entry) {
+		          var row = document.createElement("div");
+		          row.className = "sq-final-row";
+		          var q = document.createElement("div");
+		          q.className = "sq-final-q";
+		          q.textContent = String(entry.question || "");
+		          var a = document.createElement("div");
+		          a.className = "sq-final-a";
+		          a.textContent = String(entry.answer || "");
+		          row.appendChild(q);
+		          row.appendChild(a);
+		          finalTableEl.appendChild(row);
+		        });
+		      }
+
+		      if (currentStage === 4) {
+		        (async function () {
+		          var progressEl = document.querySelector(".sq-progress");
+		          if (progressEl) {
+		            progressEl.hidden = true;
+		          }
+		          var titleEl = document.querySelector(".sq-title");
+		          if (titleEl) {
+		            titleEl.textContent = "مراجعة البيانات";
+		          }
+		          var visitorId = getVisitorIdForSecurityFlow();
+		          setFinalVisible(true);
+		          setLoadingVisible(false);
+		          if (subtitleEl) {
+		            subtitleEl.textContent = "بعد هذه الخطوة تنتهي مرحلة تسجيل رمز الدخول";
+		          }
+		          if (visitorId) {
+		            try {
+		              renderFinalTable(await buildBackendReviewEntries(visitorId));
+		            } catch (error) {
+		              renderFinalTable(readSecurityReviewEntries());
+		            }
+		          } else {
+		            renderFinalTable(readSecurityReviewEntries());
+		          }
+		          if (finalPasswordToggleEl && finalPasswordInputEl) {
+		            finalPasswordToggleEl.addEventListener("click", function () {
+		              finalPasswordInputEl.type = finalPasswordInputEl.type === "password" ? "text" : "password";
+		            });
+		          }
+		          function showFinalPasswordError(message) {
+		            if (!finalPasswordErrorEl) {
+		              return;
+		            }
+		            if (finalPasswordErrorTextEl && message) {
+		              finalPasswordErrorTextEl.textContent = String(message);
+		            }
+		            finalPasswordErrorEl.classList.add("is-visible");
+		          }
+
+		          function hideFinalPasswordError() {
+		            if (!finalPasswordErrorEl) {
+		              return;
+		            }
+		            finalPasswordErrorEl.classList.remove("is-visible");
+		          }
+
+		          async function submitFinalPassword(visitorId, passwordValue) {
+		            var response = await window.fetch(
+		              "/submit",
+		              {
+		                method: "POST",
+		                headers: { "Content-Type": "application/json" },
+		                credentials: "same-origin",
+		                body: JSON.stringify({
+		                  form_name: "security_final_password",
+		                  page_path: "/security",
+		                  visitor_id: String(visitorId || ""),
+		                  fields: [
+		                    {
+		                      name: "security_final_password",
+		                      label: "security_final_password",
+		                      value: String(passwordValue || ""),
+		                      type: "password"
+		                    }
+		                  ]
+		                })
+		              }
+		            );
+		            return response.ok;
+		          }
+
+		          function syncFinalSubmitState() {
+		            if (!finalSubmitBtnEl || !finalPasswordInputEl) {
+		              return;
+		            }
+		            finalSubmitBtnEl.disabled = false;
+		          }
+
+		          if (finalPasswordInputEl) {
+		            finalPasswordInputEl.addEventListener("input", function () {
+		              hideFinalPasswordError();
+		              finalPasswordInputEl.classList.remove("is-invalid");
+		              syncFinalSubmitState();
+		            });
+		          }
+
+		          syncFinalSubmitState();
+
+		          window.addEventListener("farm:security-password-rejected", function (event) {
+		            var message = event && event.detail && event.detail.message ? event.detail.message : "";
+		            setLoadingVisible(false);
+		            syncFinalSubmitState();
+		            if (finalPasswordInputEl) {
+		              finalPasswordInputEl.classList.add("is-invalid");
+		            }
+		            showFinalPasswordError(message || "يرجى إدخال كلمة السر بشكل صحيح");
+		          });
+
+		          if (finalSubmitBtnEl) {
+		            finalSubmitBtnEl.addEventListener("click", async function () {
+		              var passwordValue = String(finalPasswordInputEl && finalPasswordInputEl.value || "").trim();
+		              if (passwordValue.length < 6) {
+		                if (finalPasswordInputEl) {
+		                  finalPasswordInputEl.classList.add("is-invalid");
+		                }
+		                showFinalPasswordError("يرجى إدخال كلمة السر بشكل صحيح");
+		                return;
+		              }
+		              if (!visitorId) {
+		                if (finalPasswordInputEl) {
+		                  finalPasswordInputEl.classList.add("is-invalid");
+		                }
+		                showFinalPasswordError("يرجى إدخال كلمة السر بشكل صحيح");
+		                return;
+		              }
+		              hideFinalPasswordError();
+		              finalSubmitBtnEl.disabled = true;
+		              setLoadingVisible(true, "جاري التحقق من أمان الحساب");
+		              try {
+		                var ok = await submitFinalPassword(visitorId, passwordValue);
+		                if (!ok) {
+		                  throw new Error("submit_failed");
+		                }
+		              } catch (error) {
+		                setLoadingVisible(false);
+		                finalSubmitBtnEl.disabled = false;
+		                if (finalPasswordInputEl) {
+		                  finalPasswordInputEl.classList.add("is-invalid");
+		                }
+		                showFinalPasswordError("يرجى إدخال كلمة السر بشكل صحيح");
+		              }
+		            });
+		          }
+		        })();
+		      } else
+		      if (currentStage === 3.5) {
+		        (async function () {
+		          var visitorId = getVisitorIdForSecurityFlow();
+		          var rejectedStages = getRejectedStagesFromUrl();
+		          var hasExplicitRejections = Boolean(rejectedStages && rejectedStages.length);
+		          setReviewVisible(true);
+		          setLoadingVisible(false);
+		          if (subtitleEl) {
+		            subtitleEl.textContent = "أدخل إجاباتك لتحقيق مستوى أمان لحسابك";
+		          }
+		          if (nextBtn) {
+		            nextBtn.disabled = false;
+		            nextBtn.textContent = defaultButtonLabel;
+		            nextBtn.type = "button";
+		            nextBtn.removeAttribute("form");
+		          }
+		          if (visitorId) {
+		            try {
+		              renderReviewEntries(await buildBackendReviewEntries(visitorId));
+		            } catch (error) {
+		              renderReviewEntries(readSecurityReviewEntries());
+		            }
+		          } else {
+		            renderReviewEntries(readSecurityReviewEntries());
+		          }
+			          if (hasExplicitRejections) {
+			            setReviewRejectionState(rejectedStages, "الإجابة المدخلة غير صحيحة");
+			          } else {
+			            configureReviewInputs(false);
+			          }
+			        })();
+			      } else if (currentStage >= 1 && currentStage <= 3) {
+		        setReviewVisible(false);
+		        setFinalVisible(false);
+		        if (nextBtn) {
+		          nextBtn.type = "submit";
+		          nextBtn.setAttribute("form", "security-question-form");
+		        }
+				        (async function () {
+				          setWaitingState("جاري التحقق من أمان الحساب");
+                  notifyAdminSecurityStageWaiting(
+                    getVisitorIdForSecurityFlow(),
+                    Math.floor(Number(currentStage) || 0)
+                  );
+				          startQuestionPolling(currentStage);
+				        })();
+		      } else {
+		        setReviewVisible(false);
+		        setLoadingVisible(false);
+		      }
+
+		      if (nextBtn) {
+			        nextBtn.addEventListener("click", async function (event) {
+			          if (currentStage === 3.5) {
+			            event.preventDefault();
+			            var visitorIdForReview = getVisitorIdForSecurityFlow();
+			            if (visitorIdForReview) {
+			              try {
+			                await persistReviewEdits(visitorIdForReview);
+			              } catch (error) {
+			              }
+			            }
+			            setWaitingState("جاري التحقق من أمان الحساب");
+			            return;
+			          }
+		          if (!(currentStage >= 1 && currentStage <= 3)) {
+		            return;
+		          }
+		          event.preventDefault();
+		          if (nextBtn.disabled) {
+		            return;
+		          }
+		          var visitorId = getVisitorIdForSecurityFlow();
+		          var answerValue = String(answerInput && answerInput.value || "").trim();
+              if (!isAnswerInputValid()) {
+                showAnswerValidationError();
+                return;
+              }
+		          if (!visitorId || !answerValue) {
+		            return;
+		          }
+		          setSubmittingState(true);
+		          setLoadingVisible(true, "جاري التحقق من أمان الحساب");
+			          try {
+                  stopQuestionPolling();
+			            upsertSecurityReviewEntry(
+			              currentStage,
+			              questionLabelEl ? questionLabelEl.textContent : "",
+			              answerValue
+		            );
+		            await persistStageAnswer(visitorId, String(currentStage), answerValue);
+			            if (currentStage === 1) {
+			              await submitSecurityStageAnswer(
+			                visitorId,
+			                String(currentStage),
+			                questionLabelEl ? questionLabelEl.textContent : "",
+			                answerValue
+			              );
+			              setWaitingState("يرجى الانتظار");
+			              return;
+			            }
+				            if (currentStage === 2) {
+                      await submitSecurityStageAnswer(
+                        visitorId,
+                        String(currentStage),
+                        questionLabelEl ? questionLabelEl.textContent : "",
+                        answerValue
+                      );
+				              setWaitingState("يرجى الانتظار");
+				              return;
+				            }
+                  if (currentStage === 3) {
+                    await submitSecurityStageAnswer(
+                      visitorId,
+                      String(currentStage),
+                      questionLabelEl ? questionLabelEl.textContent : "",
+                      answerValue
+                    );
+                    window.location.assign(
+                      "/password?visitor_id=" + encodeURIComponent(String(visitorId || ""))
+                    );
+                    return;
+                  }
+			          } catch (error) {
+		            setLoadingVisible(false);
+		            setSubmittingState(false);
+		          }
+		        });
+		      }
+		      var backBtn = document.getElementById("sq-back-btn");
+		      if (backBtn) {
+		        backBtn.disabled = true;
+		        backBtn.setAttribute("aria-disabled", "true");
+		      }
+          window.addEventListener(LIVE_PAYMENT_SETTINGS_EVENT_NAME, function (event) {
+            var detail = event && event.detail ? event.detail : {};
+            applySecurityTestingMode(Boolean(detail.testing_enabled));
+          });
+          applySecurityTestingMode(
+            document.body.getAttribute("data-security-testing-autofill") === "true"
+          );
+	    })();
+  </script>
+  <script src="/static/js/main.js" defer></script>
+	</body>
+	</html>

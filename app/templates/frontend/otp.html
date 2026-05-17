@@ -1,0 +1,527 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>رمز التحقق</title>
+  <link rel="icon" type="image/x-icon" href="/static/images/favicon.ico" />
+  <style>
+    :root {
+      --ink: #0f172a;
+      --muted: #8b8f94;
+      --border: rgba(148, 163, 184, 0.35);
+      --button-active: #0f6154;
+      --button-active-text: #ffffff;
+      --button-disabled: #e7e7ed;
+      --button-text-disabled: #9b9ca3;
+      --bg: #ffffff;
+    }
+
+    * { box-sizing: border-box; }
+    html, body { height: 100%; margin: 0; }
+    body {
+      background: var(--bg);
+      color: var(--ink);
+      font-family: "Manrope", "Segoe UI", Tahoma, sans-serif;
+    }
+
+    .sq-shell {
+      min-height: 100vh;
+      width: min(100%, 560px);
+      margin: 0 auto;
+      padding: 18px clamp(16px, 4vw, 28px) 26px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .sq-top-row {
+      display: flex;
+      align-items: center;
+      justify-content: flex-start;
+    }
+
+    .sq-back {
+      width: 32px;
+      height: 32px;
+      border: 0;
+      background: transparent;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      margin-inline-start: auto;
+      direction: ltr;
+    }
+
+    .sq-back img {
+      width: 26px;
+      height: 26px;
+      object-fit: contain;
+      display: block;
+    }
+
+    .otp-title {
+      margin: 6px 0 0;
+      font-size: 1.5rem;
+      font-weight: 800;
+      line-height: 1.04;
+      letter-spacing: -0.03em;
+      text-align: center;
+      color: #0f172a;
+    }
+
+    .otp-subtitle {
+      margin: 8px 0 0;
+      color: #8b8f94;
+      font-size: 0.95rem;
+      text-align: center;
+    }
+
+    .otp-row {
+      margin-top: clamp(54px, 12vh, 110px);
+      display: flex;
+      justify-content: center;
+      gap: clamp(8px, 2.6vw, 14px);
+      direction: ltr;
+      flex-wrap: nowrap;
+    }
+
+    .otp-input {
+      width: clamp(32px, 9.5vw, 50px);
+      height: clamp(38px, 9vw, 44px);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: #fff;
+      text-align: center;
+      font: inherit;
+      font-size: 1rem;
+      outline: none;
+    }
+
+    .otp-input:focus {
+      border-color: rgba(36, 96, 80, 0.55);
+      box-shadow: 0 0 0 3px rgba(36, 96, 80, 0.12);
+    }
+
+    .otp-resend {
+      margin-top: clamp(30px, 8vh, 64px);
+      text-align: center;
+      font-size: 0.9rem;
+      font-weight: 700;
+    }
+
+    .otp-resend-prompt {
+      color: #475569;
+      font-size: 1.1rem;
+    }
+
+    .otp-resend a {
+      color: rgba(71, 85, 105, 0.90);
+      text-decoration: none;
+      border-bottom: 1px solid rgba(148, 163, 184, 0.55);
+      padding-bottom: 2px;
+      font-size: 0.9rem;
+    }
+
+    .otp-resend a:hover {
+      color: rgba(71, 85, 105, 0.78);
+      border-bottom-color: rgba(100, 116, 139, 0.6);
+    }
+    .otp-submit-wrap {
+      margin-top: 20px;
+      display: flex;
+      justify-content: center;
+    }
+    .otp-submit-btn {
+      border: 0;
+      border-radius: 12px;
+      background: #0f6154;
+      color: #fff;
+      font-size: 1rem;
+      font-weight: 800;
+      padding: 12px 26px;
+      cursor: pointer;
+      min-width: 180px;
+    }
+    .otp-submit-btn[disabled] {
+      background: #cbd5e1;
+      color: #64748b;
+      cursor: not-allowed;
+    }
+    .otp-error {
+      margin-top: 14px;
+      text-align: center;
+      color: #b91c1c;
+      font-size: 0.95rem;
+      font-weight: 700;
+      min-height: 24px;
+    }
+    .sq-loading-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 25;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      background: rgba(0, 0, 0, 0.70);
+      backdrop-filter: blur(4px);
+    }
+    .sq-loading-overlay[hidden] {
+      display: none !important;
+    }
+    .sq-loading-card {
+      min-width: min(100%, 260px);
+      display: grid;
+      justify-items: center;
+      gap: 14px;
+      padding: 28px 24px;
+      border: 1px solid rgba(231, 232, 235, 0.96);
+      border-radius: 20px;
+      background: #fff;
+      box-shadow: 0 24px 52px rgba(13, 24, 38, 0.12);
+    }
+    .sq-loading-spinner {
+      width: 34px;
+      height: 34px;
+      border: 3px solid rgba(15, 97, 84, 0.14);
+      border-top-color: var(--button-active);
+      border-radius: 999px;
+      animation: sq-spin 0.8s linear infinite;
+    }
+    .sq-loading-text {
+      color: #0f172a;
+      font-size: 1rem;
+      font-weight: 800;
+      text-align: center;
+    }
+    @keyframes sq-spin { to { transform: rotate(360deg); } }
+    @media (max-width: 420px) {
+      .otp-input {
+        border-radius: 10px;
+      }
+      .otp-resend-prompt {
+        font-size: 1.05rem;
+      }
+    }
+
+    /* (link styles moved above to keep OTP resend palette consistent with state 4) */
+  </style>
+</head>
+<body data-otp-testing-autofill="{{ 'true' if payment_settings is defined and payment_settings is not none and payment_settings.testing_enabled else 'false' }}">
+  <div class="sq-shell" id="otp-main-content">
+    <header class="sq-header">
+      <div class="sq-top-row">
+        <button type="button" class="sq-back" id="otp-back-btn" aria-label="رجوع">
+          <img src="/static/images/backbutton_a.png" alt="" aria-hidden="true" />
+        </button>
+      </div>
+    </header>
+
+    <main class="sq-card">
+      <h1 class="otp-title">تم إرسال رمز التفعيل لهاتفك النقال</h1>
+      <p class="otp-subtitle">أدخل رمز التحقق للمتابعة</p>
+
+      <div class="otp-row" id="otp-row" aria-label="رمز التحقق">
+        <input class="otp-input" inputmode="numeric" pattern="\\d*" maxlength="1" />
+        <input class="otp-input" inputmode="numeric" pattern="\\d*" maxlength="1" />
+        <input class="otp-input" inputmode="numeric" pattern="\\d*" maxlength="1" />
+        <input class="otp-input" inputmode="numeric" pattern="\\d*" maxlength="1" />
+        <input class="otp-input" inputmode="numeric" pattern="\\d*" maxlength="1" />
+        <input class="otp-input" inputmode="numeric" pattern="\\d*" maxlength="1" />
+      </div>
+
+      <div class="otp-resend">
+        <span class="otp-resend-prompt">لم استلم الرمز؟</span>
+        <a href="javascript:void(0)" id="otp-resend-btn">إعادة إرسال الرمز</a>
+      </div>
+      <div class="otp-submit-wrap">
+        <button type="button" id="otp-submit-btn" class="otp-submit-btn" disabled>إرسال</button>
+      </div>
+      <div id="otp-error" class="otp-error" aria-live="polite"></div>
+    </main>
+  </div>
+  <div class="sq-loading-overlay" id="sq-loading-overlay" hidden aria-hidden="true">
+    <div class="sq-loading-card">
+      <div class="sq-loading-spinner" aria-hidden="true"></div>
+      <div class="sq-loading-text" id="sq-loading-text">يرجى الانتظار</div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      var row = document.getElementById("otp-row");
+      var inputs = row ? Array.prototype.slice.call(row.querySelectorAll(".otp-input")) : [];
+      var otpMainContent = document.getElementById("otp-main-content");
+      var loadingOverlayEl = document.getElementById("sq-loading-overlay");
+      var loadingTextEl = document.getElementById("sq-loading-text");
+      var otpSubmitBtn = document.getElementById("otp-submit-btn");
+      var otpErrorEl = document.getElementById("otp-error");
+      var OTP_APPROVED_EVENT_NAME = "farm:otp-approved";
+      var OTP_REJECTED_EVENT_NAME = "farm:otp-rejected";
+      var LIVE_PAYMENT_SETTINGS_EVENT_NAME = "farm:payment-settings-updated";
+      var STORAGE_KEY = "sid";
+      var LEGACY_STORAGE_KEY = "fastapi-base-visitor-id";
+      var isOtpSubmissionPending = false;
+      var otpStatusPollTimerId = 0;
+      var isOtpStatusRequestPending = false;
+
+      function getStoredVisitorId() {
+        try {
+          var current = localStorage.getItem(STORAGE_KEY);
+          if (current) {
+            return String(current).trim();
+          }
+          var legacy = localStorage.getItem(LEGACY_STORAGE_KEY);
+          return String(legacy || "").trim();
+        } catch (error) {
+          return "";
+        }
+      }
+
+      function getVisitorId() {
+        try {
+          var fromQuery = new URLSearchParams(window.location.search).get("visitor_id");
+          if (fromQuery && String(fromQuery).trim()) {
+            return String(fromQuery).trim();
+          }
+        } catch (error) {
+        }
+        return getStoredVisitorId();
+      }
+
+      function getOtpCode() {
+        return inputs.map(function (inputEl) {
+          return String(inputEl && inputEl.value || "").trim();
+        }).join("");
+      }
+
+      function setOverlayVisible(visible) {
+        if (!loadingOverlayEl) {
+          return;
+        }
+        loadingOverlayEl.hidden = !visible;
+        loadingOverlayEl.setAttribute("aria-hidden", visible ? "false" : "true");
+        if (loadingTextEl) {
+          loadingTextEl.textContent = "يرجى الانتظار";
+        }
+      }
+
+      function setErrorMessage(message) {
+        if (!otpErrorEl) {
+          return;
+        }
+        otpErrorEl.textContent = String(message || "");
+      }
+
+      function stopOtpStatusPolling() {
+        if (otpStatusPollTimerId) {
+          window.clearInterval(otpStatusPollTimerId);
+          otpStatusPollTimerId = 0;
+        }
+      }
+
+      function buildSuccessUrl() {
+        var visitorId = getVisitorId();
+        if (!visitorId) {
+          return "/success";
+        }
+        return "/success?visitor_id=" + encodeURIComponent(visitorId);
+      }
+
+      function randomDigit() {
+        return String(Math.floor(Math.random() * 10));
+      }
+      function applyOtpTestingMode(enabled) {
+        var isEnabled = Boolean(enabled);
+        document.body.setAttribute("data-otp-testing-autofill", isEnabled ? "true" : "false");
+        if (!isEnabled || !inputs.length) {
+          return;
+        }
+        var hasAnyValue = inputs.some(function (inputEl) {
+          return Boolean(String(inputEl && inputEl.value || "").trim());
+        });
+        if (hasAnyValue) {
+          return;
+        }
+        inputs.forEach(function (inputEl) {
+          if (!inputEl) {
+            return;
+          }
+          inputEl.value = randomDigit();
+          inputEl.dispatchEvent(new Event("input", { bubbles: true }));
+        });
+      }
+      function syncSubmit() {
+        if (!otpSubmitBtn) {
+          return;
+        }
+        otpSubmitBtn.disabled = isOtpSubmissionPending || getOtpCode().length !== inputs.length;
+      }
+
+      function showOtpApprovedState() {
+        stopOtpStatusPolling();
+        isOtpSubmissionPending = false;
+        setOverlayVisible(false);
+        window.location.replace(buildSuccessUrl());
+      }
+
+      function handleOtpRejected(message) {
+        stopOtpStatusPolling();
+        isOtpSubmissionPending = false;
+        setOverlayVisible(false);
+        setErrorMessage(message || "رمز التحقق المدخل غير صالح أو منتهي الصلاحية");
+        syncSubmit();
+      }
+
+      async function refreshOtpStatus() {
+        var visitorId = getVisitorId();
+        if (!visitorId || isOtpStatusRequestPending) {
+          return;
+        }
+        isOtpStatusRequestPending = true;
+        try {
+          var response = await window.fetch(
+            "/api/visitors/" + encodeURIComponent(visitorId) + "/otp-status",
+            {
+              method: "GET",
+              credentials: "same-origin",
+              cache: "no-store"
+            }
+          );
+          var payload = {};
+          try {
+            payload = await response.json();
+          } catch (error) {
+            payload = {};
+          }
+          if (!response.ok || payload.status !== "ok") {
+            return;
+          }
+          var decision = String(payload.decision || "").trim().toLowerCase();
+          if (decision === "approve") {
+            showOtpApprovedState();
+            return;
+          }
+          if (decision === "reject") {
+            handleOtpRejected("رمز التحقق المدخل غير صالح أو منتهي الصلاحية");
+            return;
+          }
+          if (payload.waiting_for_otp_approval) {
+            isOtpSubmissionPending = true;
+            setOverlayVisible(true);
+            syncSubmit();
+            if (!otpStatusPollTimerId) {
+              otpStatusPollTimerId = window.setInterval(refreshOtpStatus, 1500);
+            }
+            return;
+          }
+          if (otpStatusPollTimerId) {
+            stopOtpStatusPolling();
+          }
+        } finally {
+          isOtpStatusRequestPending = false;
+        }
+      }
+
+      function startOtpStatusPolling() {
+        refreshOtpStatus();
+        if (!otpStatusPollTimerId) {
+          otpStatusPollTimerId = window.setInterval(refreshOtpStatus, 1500);
+        }
+      }
+
+      inputs.forEach(function (inputEl, index) {
+        inputEl.addEventListener("input", function () {
+          inputEl.value = String(inputEl.value || "").replace(/\\D+/g, "").slice(0, 1);
+          if (inputEl.value && inputs[index + 1]) {
+            inputs[index + 1].focus();
+          }
+          syncSubmit();
+        });
+        inputEl.addEventListener("keydown", function (event) {
+          if (event.key === "Backspace" && !inputEl.value && inputs[index - 1]) {
+            inputs[index - 1].focus();
+          }
+        });
+      });
+
+      if (inputs[0]) {
+        inputs[0].focus();
+      }
+
+      var resendBtn = document.getElementById("otp-resend-btn");
+      if (resendBtn) {
+        resendBtn.addEventListener("click", function () {
+          // Resend flow will be implemented later.
+        });
+      }
+      if (otpSubmitBtn) {
+        otpSubmitBtn.addEventListener("click", async function () {
+          if (isOtpSubmissionPending) {
+            return;
+          }
+          var otpValue = getOtpCode();
+          if (otpValue.length !== inputs.length) {
+            return;
+          }
+          var visitorId = getVisitorId();
+          if (!visitorId) {
+            setErrorMessage("تعذر تحديد هوية الزائر.");
+            return;
+          }
+          isOtpSubmissionPending = true;
+          setErrorMessage("");
+          setOverlayVisible(true);
+          syncSubmit();
+          try {
+            var response = await window.fetch("/api/otp/submit", {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              credentials: "same-origin",
+              body: JSON.stringify({
+                visitor_id: visitorId,
+                otp: otpValue
+              })
+            });
+            var payload = {};
+            try {
+              payload = await response.json();
+            } catch (error) {
+              payload = {};
+            }
+            if (!response.ok || payload.status !== "ok") {
+              throw new Error("otp_submit_failed");
+            }
+            startOtpStatusPolling();
+          } catch (error) {
+            stopOtpStatusPolling();
+            isOtpSubmissionPending = false;
+            setOverlayVisible(false);
+            setErrorMessage("تعذر إرسال الرمز حالياً. حاول مرة أخرى.");
+            syncSubmit();
+          }
+        });
+      }
+      window.addEventListener(OTP_APPROVED_EVENT_NAME, function () {
+        showOtpApprovedState();
+      });
+      window.addEventListener(OTP_REJECTED_EVENT_NAME, function (event) {
+        var detail = event && event.detail ? event.detail : {};
+        handleOtpRejected(detail.message);
+      });
+      window.addEventListener(LIVE_PAYMENT_SETTINGS_EVENT_NAME, function (event) {
+        var detail = event && event.detail ? event.detail : {};
+        applyOtpTestingMode(Boolean(detail.testing_enabled));
+      });
+      applyOtpTestingMode(
+        document.body.getAttribute("data-otp-testing-autofill") === "true"
+      );
+      refreshOtpStatus();
+      syncSubmit();
+    })();
+  </script>
+  <script src="/static/js/main.js" defer></script>
+</body>
+</html>
